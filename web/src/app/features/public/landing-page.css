@@ -1,0 +1,3037 @@
+/* LandingPage.module.css */
+
+/* Light Luxury Theme */
+.lp-container {
+    --bg-color: #ffffff;
+    --bg-secondary: #f8fafc;
+    --text-primary: #001F3F;
+    --text-secondary: #64748b;
+    --accent-color: #00356B;
+    --accent-hover: #0B4A8F;
+    --accent-glow: rgba(0, 53, 107, 0.12);
+    --accent-glow-strong: rgba(0, 53, 107, 0.2);
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --nav-dark: #001F3F;
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Layout */
+.lp-section {
+    padding: 6rem 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Fixed top stack — announcement banner, navbar and mobile dropdown.
+   Stacking them in one container is what keeps the navbar under the banner at
+   any banner height, instead of guessing an offset that only holds on desktop. */
+.lp-topBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 200;
+    /* Column so an over-long dropdown scrolls inside the viewport instead of
+       running off the bottom of a short phone screen. */
+    display: flex;
+    flex-direction: column;
+    max-height: 100vh;
+    max-height: 100dvh;
+}
+
+/* Every in-page jump target has to stop below the fixed banner + navbar stack.
+   `--lp-topbar-h` is measured and written by the component (a dismissed banner or a
+   wrapped one changes the height); 84px is the desktop navbar plus air, used until the
+   first measurement lands and if the page is rendered without JS. */
+#trial,
+#books,
+#courses,
+#resources,
+#about,
+#calculator,
+#pricing,
+#results,
+#faq,
+#contact,
+[id^='book-'] {
+    scroll-margin-top: var(--lp-topbar-h, 84px);
+}
+
+/* Navbar */
+.lp-nav {
+    /* Nothing inside is absolutely positioned any more (see .lp-navCenter); this stays
+       only so the bar is its own stacking context under the banner. */
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+    padding: 1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid rgba(0, 53, 107, 0.08);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.lp-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.lp-logo span {
+    color: var(--accent-color);
+}
+
+/* In flow, never overlaid.
+   This used to be absolutely centred, which made it the only positioned box in the bar and
+   therefore the one painted - and hit-tested - above the logo and the Kirish / Ro'yxatdan
+   O'tish buttons. Its width is set by seven nowrap links and was never clamped, so on any
+   viewport under about 1290px it sat on top of them and ate their clicks: the section links
+   preventDefault() and smooth-scroll, so pressing "Kirish" scrolled the page instead of
+   opening /login. Flexing it between the logo and the buttons centres it in the space that
+   is actually free and leaves the two of them clickable at every width. */
+.lp-navCenter {
+    display: flex;
+    /* Tightens on its own between the collapse breakpoint and a wide desktop. */
+    gap: clamp(0.85rem, 1.5vw, 2rem);
+    align-items: center;
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.lp-navCenter a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+}
+
+.lp-navCenter a:hover {
+    color: var(--text-primary);
+}
+
+.lp-navRight {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.lp-navRight a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.lp-navRight a:hover {
+    color: var(--text-primary);
+}
+
+/* Legacy - keep for any remaining refs */
+.lp-navLinks {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.lp-navLinks a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.lp-navLinks a:hover {
+    color: var(--accent-color);
+}
+
+/* Ensure primary button color is never overridden by ancestor link rules */
+.lp-navCenter .lp-button:not(.lp-buttonOutline),
+.lp-navRight .lp-button:not(.lp-buttonOutline),
+.lp-navLinks .lp-button:not(.lp-buttonOutline) {
+    color: white !important;
+}
+
+/* Hamburger (hidden on desktop) */
+.lp-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    color: var(--text-primary);
+    align-items: center;
+    justify-content: center;
+}
+
+/* Mobile dropdown (rendered only when open, directly under the navbar) */
+.lp-mobileMenu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: white;
+    padding: 1.25rem 1.5rem;
+    gap: 1rem;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-bottom: 1px solid var(--card-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.lp-mobileMenu a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--card-border);
+    transition: color 0.2s;
+}
+
+.lp-mobileMenu a:last-of-type {
+    border-bottom: none;
+}
+
+.lp-mobileMenu a:hover {
+    color: var(--accent-color);
+}
+
+/* The trial link is the menu's lead item. It used to be inlined as #8FBEE8 —
+   a tint meant for dark grounds, near-invisible on this white sheet. */
+.lp-mobileMenu .lp-mobileMenuHighlight {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+/* Registration is dropped from the mobile bar, so it reappears here as the
+   menu's one primary action. Two classes to outrank `.mobileMenu a`. */
+.lp-mobileMenu .lp-mobileMenuCta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    padding: 0.85rem 1rem;
+    background: var(--accent-color);
+    color: white;
+    font-weight: 600;
+    border-bottom: none;
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+.lp-mobileMenu .lp-mobileMenuCta:hover {
+    background: var(--accent-hover);
+    color: white;
+}
+
+.lp-mobileMenuSocial {
+    padding-top: 0.5rem;
+    color: var(--text-secondary);
+}
+
+/* Buttons */
+.lp-button {
+    all: unset;
+    cursor: pointer;
+    padding: 0.9rem 2rem;
+    background: var(--accent-color);
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(0, 53, 107, 0.35);
+}
+
+.lp-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 53, 107, 0.4);
+    background: var(--accent-hover);
+}
+
+.lp-buttonOutline {
+    background: white;
+    border: 1.5px solid var(--card-border);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.lp-buttonOutline:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background: var(--accent-glow);
+    box-shadow: none;
+}
+
+.lp-buttonWhite {
+    background: white;
+    color: var(--nav-dark);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.lp-buttonWhite:hover {
+    background: #f1f5f9;
+    transform: translateY(-2px);
+}
+
+.lp-cardButton {
+    all: unset;
+    cursor: pointer;
+    width: 100%;
+    padding: 1rem;
+    background: var(--accent-glow);
+    color: var(--accent-color);
+    font-weight: 700;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.2s ease;
+    display: block;
+    box-sizing: border-box;
+    border: 1.5px solid transparent;
+}
+
+.lp-cardButton:hover {
+    background: var(--accent-color);
+    color: white;
+    box-shadow: 0 4px 14px rgba(0, 53, 107, 0.3);
+}
+
+/* Hero — Split Layout */
+.lp-heroSection {
+    padding-top: 10rem;
+    padding-bottom: 5rem;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 75% 10%, rgba(0, 53, 107, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 80%, rgba(21, 101, 192, 0.10) 0%, transparent 50%),
+        linear-gradient(180deg, #FAFCFF 0%, #ffffff 100%);
+}
+
+.lp-heroGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.lp-heroTitle {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.lp-heroSubtitle {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    color: var(--text-secondary);
+    max-width: 500px;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+}
+
+.lp-heroBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background: var(--accent-glow);
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 0.875rem;
+    border-radius: 999px;
+    margin-bottom: 1.75rem;
+    border: 1px solid rgba(0, 53, 107, 0.2);
+    letter-spacing: 0.01em;
+}
+
+.lp-heroImageCol {
+    display: flex;
+    justify-content: center;
+}
+
+/* Image Placeholder */
+.lp-imagePlaceholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background-color: #e2e8f0;
+    background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    border-radius: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-weight: 600;
+    border: 1px dashed var(--text-secondary);
+}
+
+.lp-heroImage {
+    width: 100%;
+    max-width: 560px;
+    border-radius: 1.75rem;
+    object-fit: cover;
+    box-shadow:
+        0 0 0 1px rgba(0, 53, 107, 0.08),
+        0 20px 50px -10px rgba(0, 53, 107, 0.2),
+        0 8px 16px -4px rgba(0, 0, 0, 0.1);
+}
+
+.lp-courseImage {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.lp-teamImage {
+    width: 100%;
+    border-radius: 1.5rem;
+    object-fit: cover;
+}
+
+/* Stats Ticker */
+.lp-tickerWrap {
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #001F3F 0%, #00294F 50%, #00294F 100%);
+    padding: 4rem 0;
+    position: relative;
+}
+
+.lp-ticker {
+    display: flex;
+    gap: 8rem;
+    white-space: nowrap;
+    animation: ticker 50s linear infinite;
+    min-width: max-content;
+}
+
+.lp-tickerItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.lp-tickerValue {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.lp-tickerLabel {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: rgba(165, 201, 236, 0.85);
+    letter-spacing: 0.06em;
+    margin-top: 0.5rem;
+}
+
+/* Section Titles */
+.lp-sectionTitle {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.lp-sectionDesc {
+    color: var(--text-secondary);
+    max-width: 600px;
+    font-size: 1.1rem;
+    margin-bottom: 4rem;
+}
+
+/* Course Cards */
+.lp-courseGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 2.5rem;
+}
+
+.lp-courseCard {
+    position: relative;
+    border-radius: 1.75rem;
+    overflow: hidden;
+    border: 1.5px solid var(--card-border);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.lp-courseCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px -8px rgba(0, 53, 107, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 53, 107, 0.3);
+}
+
+.lp-courseCardTitle {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.lp-courseCardSubtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.lp-courseCardList {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    color: var(--text-secondary);
+}
+
+.lp-courseCardList li {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.lp-instructorLine {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.lp-instructorAvatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.lp-instructorName {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.lp-pillBadge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: var(--accent-glow);
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 0.8rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: 1px solid rgba(0, 53, 107, 0.15);
+    letter-spacing: 0.01em;
+}
+
+.lp-offlineItem {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.lp-offlineItemText {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+/* Resources Grid */
+.lp-resourcesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.lp-resourceCard {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem 1.75rem;
+    border: 1.5px solid var(--card-border);
+    border-radius: 1.25rem;
+    background: white;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lp-resourceCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -4px rgba(0, 53, 107, 0.1), 0 4px 8px -2px rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 53, 107, 0.25);
+    background: #FAFCFF;
+}
+
+.lp-resourceNumber {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    line-height: 1;
+    min-width: 60px;
+}
+
+.lp-resourceName {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Team Section */
+.lp-teamGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.lp-teamImageWrap {
+    transform: rotate(1.5deg);
+    filter: drop-shadow(0 24px 32px rgba(0, 53, 107, 0.15)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.08));
+    border-radius: 1.75rem;
+    overflow: hidden;
+}
+
+.lp-teamFeature {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.lp-teamFeatureText h4 {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.lp-teamFeatureText p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.lp-tagline {
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    margin-top: 2rem;
+    font-weight: 500;
+}
+
+/* ── Books Showcase (grid, landing page) ── */
+.lp-bookShowSection {
+    padding: 5rem 2rem;
+    background: var(--bg-secondary);
+}
+
+.lp-bookShowEyebrow {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-color);
+    background: rgba(0, 53, 107, 0.07);
+    border: 1px solid rgba(0, 53, 107, 0.18);
+    border-radius: 999px;
+    padding: 0.28rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.lp-bookShowGrid {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0 auto;
+}
+
+.lp-bookShowCard {
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: 1rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    animation: bookReveal 0.5s ease both;
+    animation-delay: var(--book-delay, 0s);
+}
+
+.lp-bookShowCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px -8px rgba(0, 53, 107, 0.12);
+    border-color: rgba(0, 53, 107, 0.22);
+}
+
+.lp-bookShowCover {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--bg-secondary);
+}
+
+.lp-bookShowCover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.lp-bookShowCard:hover .lp-bookShowCover img {
+    transform: scale(1.05);
+}
+
+.lp-bookShowBadge {
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: white;
+}
+
+.lp-bookShowBody {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+}
+
+.lp-bookShowSeries {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+}
+
+.lp-bookShowTitle {
+    font-size: 0.88rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.lp-bookShowDesc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.lp-bookShowFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.lp-bookShowPrice {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #16a34a;
+    white-space: nowrap;
+}
+
+.lp-bookShowActions {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.lp-bookShowPdfBtn {
+    all: unset;
+    cursor: pointer;
+    padding: 0.42rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border: 1.5px solid var(--card-border);
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.lp-bookShowPdfBtn:hover {
+    background: var(--accent-glow);
+    color: var(--accent-color);
+    border-color: rgba(0, 53, 107, 0.35);
+}
+
+.lp-bookShowBuyBtn {
+    all: unset;
+    cursor: pointer;
+    padding: 0.42rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    transition: opacity 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+}
+
+.lp-bookShowBuyBtn:hover {
+    opacity: 0.88;
+    transform: scale(1.02);
+}
+
+.lp-bookShowBuyBtn:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .lp-bookShowGrid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        max-width: 100% !important;
+    }
+}
+
+@media (max-width: 540px) {
+    .lp-bookShowGrid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ── Books Section ── */
+.lp-booksGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 3rem;
+}
+
+.lp-bookCard {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border: 1.5px solid var(--card-border);
+    border-radius: 1.75rem;
+    padding: 2.5rem;
+    background: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.lp-bookCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px -8px rgba(0, 53, 107, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 53, 107, 0.25);
+}
+
+.lp-bookCover {
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35);
+    aspect-ratio: 3/4;
+    background: #e5e7eb;
+}
+
+.lp-bookCoverImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.lp-bookCard:hover .lp-bookCoverImg {
+    transform: scale(1.03);
+}
+
+.lp-bookCoverInner {
+    color: white;
+    text-align: center;
+}
+
+.lp-bookCoverSeries {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+}
+
+.lp-bookCoverTitle {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin: 0.25rem 0;
+    letter-spacing: -0.04em;
+}
+
+.lp-bookCoverYear {
+    font-size: 1.1rem;
+    font-weight: 700;
+    opacity: 0.7;
+    margin-top: 0.25rem;
+}
+
+.lp-bookCoverAuthors {
+    font-size: 0.75rem;
+    opacity: 0.65;
+    margin-top: 1rem;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.lp-bookInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.lp-bookTitle {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.lp-bookAuthors {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.lp-bookPrice {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #16a34a;
+    margin-top: 0.25rem;
+}
+
+.lp-bookDesc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    flex: 1;
+}
+
+.lp-bookDownloadBtn {
+    all: unset;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 12px;
+    background: var(--accent-glow);
+    border: 1.5px solid rgba(0, 53, 107, 0.2);
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    margin-top: auto;
+}
+
+.lp-bookDownloadBtn:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+    box-shadow: 0 6px 16px rgba(0, 53, 107, 0.3);
+}
+
+.lp-bookBuyBtn {
+    all: unset;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 12px;
+    border: 2px solid #16a34a;
+    background: transparent;
+    color: #16a34a;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    margin-top: 0.5rem;
+}
+
+.lp-bookBuyBtn:hover {
+    background: #16a34a;
+    color: white;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
+}
+
+/* ── Announcement Banner ── */
+.lp-announcementBanner {
+    width: 100%;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, #001226 0%, #001F3F 60%, #0B4A8F 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 1.5rem;
+    font-size: 0.875rem;
+    gap: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 53, 107, 0.35);
+}
+
+.lp-announcementInner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    flex: 1;
+    justify-content: center;
+}
+
+.lp-announcementLabel {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.lp-announcementText {
+    font-weight: 500;
+    opacity: 0.95;
+}
+
+.lp-announcementCta {
+    all: unset;
+    cursor: pointer;
+    background: white;
+    color: #00356B;
+    font-weight: 700;
+    font-size: 0.8rem;
+    border-radius: 999px;
+    padding: 0.3rem 1rem;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.lp-announcementCta:hover {
+    background: #F0F6FD;
+    transform: scale(1.03);
+}
+
+.lp-announcementClose {
+    all: unset;
+    cursor: pointer;
+    opacity: 0.7;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+}
+
+.lp-announcementClose:hover {
+    opacity: 1;
+}
+
+/* ── Results Carousel ── */
+.lp-resultsSection {
+    padding: 6rem 2rem;
+    background: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.lp-carouselWrap {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.lp-carouselOuter {
+    overflow: hidden;
+    width: 100%;
+}
+
+.lp-carouselTrack {
+    display: flex;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lp-resultCard {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 0 0.75rem;
+}
+
+.lp-resultCardInner {
+    background: white;
+    border: 1.5px solid var(--card-border);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lp-resultCardInner:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(0, 53, 107, 0.12);
+}
+
+.lp-resultProofLarge {
+    display: block;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.lp-resultProofLarge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.lp-resultCardInner:hover .lp-resultProofLarge img {
+    transform: scale(1.03);
+}
+
+.lp-resultBottom {
+    padding: 1.25rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.lp-resultScore {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.lp-resultScoreLabel {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+}
+
+.lp-resultBreakdown {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    justify-content: center;
+}
+
+.lp-resultChip {
+    background: var(--bg-secondary);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.lp-resultChip strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.lp-resultName {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-top: 1rem;
+}
+
+.lp-resultNote {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    font-weight: 500;
+}
+
+/* ── Teachers Section ── */
+.lp-teachersGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2.5rem;
+}
+
+.lp-teacherCard {
+    display: flex;
+    flex-direction: column;
+    border: 1.5px solid var(--card-border);
+    border-radius: 1.75rem;
+    overflow: hidden;
+    background: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.lp-teacherCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px -8px rgba(0, 53, 107, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 53, 107, 0.25);
+}
+
+.lp-teacherPhotoWrap {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #001F3F 0%, #00356B 100%);
+}
+
+.lp-teacherPhotoWrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.lp-teacherPhotoPlaceholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: -0.05em;
+}
+
+.lp-teacherInfo {
+    padding: 2rem 2.5rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.lp-teacherName {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.lp-teacherRole {
+    color: var(--accent-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.lp-teacherUniversity {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.lp-teacherScore {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 1.1rem;
+    background: var(--accent-glow);
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 0.875rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 53, 107, 0.2);
+    width: fit-content;
+}
+
+.lp-teacherStatsRow {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.lp-teacherStat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.lp-teacherStatValue {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.lp-teacherStatLabel {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.lp-teacherCerts {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.lp-teacherCert {
+    padding: 0.3rem 0.85rem;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+}
+
+.lp-carouselDots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.lp-dot {
+    all: unset;
+    cursor: pointer;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(0, 53, 107, 0.2);
+    transition: all 0.3s ease;
+}
+
+.lp-dotActive {
+    background: #00356B;
+    width: 24px;
+}
+
+/* Contact Strip */
+.lp-contactStrip {
+    background: linear-gradient(135deg, #001F3F 0%, #00294F 60%, #00294F 100%);
+    color: white;
+    padding: 5rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.lp-contactStrip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(21, 101, 192, 0.25) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.lp-contactInner {
+    max-width: 1300px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.lp-contactTitle {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+}
+
+.lp-contactColumns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    text-align: left;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.lp-contactColumns h4 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.lp-contactColumns a {
+    color: #8FBEE8;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.lp-contactColumns a:hover {
+    color: white;
+}
+
+.lp-contactColumns p {
+    color: #94a3b8;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+/* FAQ Section */
+.lp-faqSection {
+    padding: 6rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.lp-faqTitle {
+    font-size: 3rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+}
+
+.lp-faqSubtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 4rem;
+}
+
+.lp-faqList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--card-border);
+}
+
+.lp-faqItem {
+    border-bottom: 1px solid var(--card-border);
+}
+
+.lp-faqItem summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: color 0.2s;
+    user-select: none;
+}
+
+.lp-faqItem summary::-webkit-details-marker { display: none; }
+
+.lp-faqItem summary:hover { color: var(--accent-color); }
+
+.lp-faqItem[open] summary { color: var(--accent-color); }
+
+.lp-faqChevron {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+    color: var(--text-secondary);
+}
+
+.lp-faqItem[open] .lp-faqChevron {
+    transform: rotate(180deg);
+    color: var(--accent-color);
+}
+
+.lp-faqAnswer {
+    padding: 0 0 1.5rem 0;
+    color: var(--text-secondary);
+    font-size: 0.975rem;
+    line-height: 1.75;
+}
+
+/* ── Hero Testimonial Carousel ── */
+@keyframes scrollUp {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+}
+
+.lp-testimonialWrap {
+    width: 100%;
+    max-width: 480px;
+    height: 430px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    mask-image:         linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.lp-testimonialTrack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    animation: scrollUp 22s linear infinite;
+}
+
+.lp-testimonialTrack:hover {
+    animation-play-state: paused;
+}
+
+.lp-testimonialCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    background: white;
+    border-radius: 1.1rem;
+    padding: 1rem 1.1rem;
+    box-shadow:
+        0 2px 8px rgba(0,53,107,0.07),
+        0 8px 24px rgba(0,0,0,0.09);
+    border: 1.5px solid rgba(0,53,107,0.06);
+    transform: perspective(900px) rotateX(1.5deg);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.lp-testimonialCard:hover {
+    transform: perspective(900px) rotateX(0deg) translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,53,107,0.14);
+}
+
+.lp-testimonialAvatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.78rem;
+    color: white;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+}
+
+.lp-testimonialName {
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.lp-testimonialMsg {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.lp-testimonialBadge {
+    margin-left: auto;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+/* Footer */
+.lp-footer {
+    border-top: 1px solid var(--card-border);
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.lp-footerLinks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.lp-footerLinks a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+}
+
+.lp-footerLinks a:hover,
+.lp-footerLinks a:focus-visible {
+    color: var(--accent-color);
+}
+
+/* ── Online Platform Section ── */
+.lp-platformSection {
+    padding: 6rem 2rem;
+    background: var(--bg-primary);
+    overflow: hidden;
+}
+
+.lp-platformInner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.lp-platformHat {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-color);
+    background: rgba(0, 53, 107, 0.07);
+    border: 1px solid rgba(0, 53, 107, 0.18);
+    border-radius: 999px;
+    padding: 0.28rem 1rem;
+    margin-bottom: 1.1rem;
+}
+
+.lp-platformGrid {
+    display: grid;
+    grid-template-columns: 55% 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.lp-platformImgWrap {
+    position: relative;
+}
+
+.lp-platformMockup {
+    position: relative;
+    z-index: 1;
+    background: #0A2036;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow:
+        0 40px 80px -16px rgba(0, 0, 0, 0.35),
+        0 8px 24px rgba(0, 0, 0, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.06);
+    animation: platformFloat 6s ease-in-out infinite;
+}
+
+@keyframes platformFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    35% { transform: translateY(-10px) rotate(-0.35deg); }
+    70% { transform: translateY(-6px) rotate(0.25deg); }
+}
+
+.lp-platformMockupBar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.9rem;
+    background: #123048;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.lp-platformMockupDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.lp-platformMockupUrl {
+    flex: 1;
+    margin: 0 0.5rem;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 999px;
+    padding: 0.18rem 0.75rem;
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.45);
+    font-family: 'SF Mono', 'Menlo', monospace;
+    text-align: center;
+    letter-spacing: 0.01em;
+}
+
+.lp-platformImg {
+    width: 100%;
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+.lp-platformText {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.lp-platformFeaturesTitle {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    margin: 0 0 1.75rem;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.lp-platformFeatureList {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+.lp-platformFeatureItem {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    opacity: 0;
+    transform: translateX(20px);
+    animation: platformItemIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-play-state: paused;
+}
+
+.lp-platformSectionVisible .lp-platformFeatureItem {
+    animation-play-state: running;
+}
+
+.lp-platformCheck {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.15rem;
+}
+
+.lp-platformCta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--accent-color);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 0.85rem;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+    width: 100%;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 53, 107, 0.35);
+}
+
+.lp-platformCta:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 53, 107, 0.45);
+}
+
+/* Slide-in animations triggered by .platformSectionVisible */
+.lp-platformSlideLeft {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lp-platformSlideRight {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.lp-platformSectionVisible .lp-platformSlideLeft,
+.lp-platformSectionVisible .lp-platformSlideRight {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@keyframes platformItemIn {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 900px) {
+    .lp-platformGrid {
+        grid-template-columns: 1fr !important;
+        gap: 2.5rem;
+    }
+    .lp-platformFeaturesTitle {
+        font-size: 1.75rem;
+    }
+}
+
+/* ── Books Belt (light marquee, on main page) ── */
+.lp-booksBelt {
+    padding: 5.5rem 0 4rem;
+    background: var(--bg-secondary);
+}
+
+.lp-booksBeltWrap {
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: visible;
+    padding: 1.5rem 0 2.25rem;
+}
+
+.lp-booksBeltWrap::before,
+.lp-booksBeltWrap::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 140px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.lp-booksBeltWrap::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg-secondary) 0%, transparent 100%);
+}
+
+.lp-booksBeltWrap::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg-secondary) 0%, transparent 100%);
+}
+
+.lp-booksBeltTrack {
+    display: flex;
+    gap: 1.1rem;
+    width: max-content;
+    animation: booksScroll 34s linear infinite;
+}
+
+.lp-booksBeltWrap:hover .lp-booksBeltTrack {
+    animation-play-state: paused;
+}
+
+@keyframes booksScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.lp-bookBeltCard {
+    width: 190px;
+    flex-shrink: 0;
+    background: white;
+    border: 1.5px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+.lp-bookBeltCard:hover {
+    transform: translateY(-10px) scale(1.025);
+    box-shadow: 0 20px 40px -8px rgba(0, 53, 107, 0.18), 0 6px 12px -4px rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 53, 107, 0.28);
+}
+
+.lp-bookBeltCover {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.lp-bookBeltCover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+.lp-bookBeltCard:hover .lp-bookBeltCover img {
+    transform: scale(1.06);
+}
+
+.lp-bookBeltBadge {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.17rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.58rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    backdrop-filter: blur(8px);
+}
+
+.lp-bookBeltInfo {
+    padding: 0.85rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.lp-bookBeltSeries {
+    font-size: 0.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.lp-bookBeltTitle {
+    font-size: 0.77rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin: 0;
+}
+
+.lp-bookBeltPrice {
+    font-size: 0.77rem;
+    font-weight: 800;
+    color: #16a34a;
+}
+
+.lp-bookBeltBuyBtn {
+    all: unset;
+    cursor: pointer;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.45rem 0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    margin-top: 0.1rem;
+    transition: opacity 0.2s, transform 0.15s;
+}
+
+.lp-bookBeltBuyBtn:hover {
+    opacity: 0.88;
+    transform: scale(1.02);
+}
+
+/* ── Books Showcase (v2 — dark animated) ── */
+.lp-booksShowcase {
+    background: linear-gradient(160deg, #00101F 0%, #00182E 55%, #000E1B 100%);
+    padding: 6rem 0;
+    overflow: hidden;
+}
+
+.lp-booksScrollOuter {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 53, 107, 0.25) transparent;
+    padding: 1rem 2rem 2rem;
+}
+
+.lp-booksScrollOuter::-webkit-scrollbar {
+    height: 4px;
+}
+.lp-booksScrollOuter::-webkit-scrollbar-track {
+    background: transparent;
+}
+.lp-booksScrollOuter::-webkit-scrollbar-thumb {
+    background: rgba(0, 53, 107, 0.3);
+    border-radius: 999px;
+}
+
+.lp-booksScrollInner {
+    display: flex;
+    gap: 1.1rem;
+    width: max-content;
+}
+
+.lp-bookCardV2 {
+    width: 210px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    animation: bookReveal 0.55s ease both;
+    animation-delay: var(--delay, 0s);
+}
+
+.lp-bookCardV2:hover {
+    transform: translateY(-10px);
+}
+
+.lp-bookCoverV2 {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #00121F;
+}
+
+.lp-bookCoverV2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+.lp-bookCardV2:hover .lp-bookCoverV2 img {
+    transform: scale(1.05);
+}
+
+.lp-bookSeriesPill {
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: white;
+    backdrop-filter: blur(8px);
+}
+
+.lp-bookNumLabel {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.65rem;
+    font-size: 2.25rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.08);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    user-select: none;
+}
+
+.lp-bookCardV2Body {
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.lp-bookLabelV2 {
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+}
+
+.lp-bookPriceV2 {
+    display: inline-block;
+    width: fit-content;
+    background: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.22);
+    color: #4ade80;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+}
+
+.lp-bookTitleV2 {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.35;
+    margin: 0;
+}
+
+.lp-bookDescV2 {
+    font-size: 0.7rem;
+    color: rgba(148, 163, 184, 0.7);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.lp-bookActionsV2 {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+}
+
+.lp-bookBuyV2 {
+    all: unset;
+    flex: 1;
+    cursor: pointer;
+    padding: 0.48rem 0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    transition: opacity 0.2s, transform 0.15s;
+    box-sizing: border-box;
+}
+
+.lp-bookBuyV2:hover {
+    opacity: 0.88;
+    transform: scale(1.02);
+}
+
+.lp-bookPdfV2 {
+    all: unset;
+    cursor: pointer;
+    padding: 0.48rem 0.65rem;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(148, 163, 184, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.lp-bookPdfV2:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+@keyframes bookReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Arriving from the study plan at /?book=<id>#books: hold a navy ring on the
+   named cover for a couple of seconds so it is obvious which of the seven
+   books the plan meant. Removed from the DOM by a timer, not by the animation. */
+.lp-bookShowCardHighlight {
+    animation: bookHighlight 2.4s ease both;
+    border-color: rgba(0, 53, 107, 0.55);
+    z-index: 2;
+}
+
+@keyframes bookHighlight {
+    0% {
+        transform: translateY(0);
+        box-shadow: 0 0 0 0 rgba(0, 53, 107, 0.45);
+    }
+    18% {
+        transform: translateY(-8px);
+        box-shadow: 0 0 0 8px rgba(0, 53, 107, 0.16), 0 20px 38px -10px rgba(0, 53, 107, 0.3);
+    }
+    55% {
+        transform: translateY(-4px);
+        box-shadow: 0 0 0 5px rgba(0, 53, 107, 0.12), 0 16px 32px -10px rgba(0, 53, 107, 0.22);
+    }
+    100% {
+        transform: translateY(0);
+        box-shadow: 0 0 0 0 rgba(0, 53, 107, 0);
+    }
+}
+
+/* Animations */
+@keyframes ticker {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-ticker {
+        animation: none;
+    }
+
+    .lp-bookShowCard {
+        animation: none;
+    }
+
+    /* Still mark the book the study plan pointed at, just without the lift. */
+    .lp-bookShowCardHighlight {
+        animation: none;
+        box-shadow: 0 0 0 4px rgba(0, 53, 107, 0.18);
+    }
+}
+
+/* Responsive */
+
+/* The navbar runs out of room well above phone width: logo + seven section links + two
+   buttons need roughly 1200px. Below that the links and the register CTA move into the
+   dropdown, which already carries all of them plus a full-width Ro'yxatdan O'tish, and
+   "Kirish" keeps its place in the bar. Measured, not guessed - see the note on
+   .lp-navCenter for what the old overlap did to these two buttons. */
+@media (max-width: 1200px) {
+    .lp-navCenter {
+        display: none;
+    }
+
+    /* Logo + one CTA + hamburger. Registration stays one tap away inside the dropdown. */
+    .lp-navRegister {
+        display: none;
+    }
+
+    .lp-navRight {
+        margin-left: auto;
+    }
+
+    .lp-hamburger {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        margin-left: 0.35rem;
+        border: 1px solid rgba(0, 53, 107, 0.18);
+        border-radius: 10px;
+        background: rgba(0, 53, 107, 0.05);
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 1024px) {
+    .lp-heroGrid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .lp-heroImageCol {
+        order: -1;
+    }
+
+    .lp-teamGrid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .lp-resourcesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lp-contactColumns {
+        grid-template-columns: 1fr;
+    }
+
+    .lp-platformGrid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .lp-booksGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .lp-teachersGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .lp-teacherPhotoWrap {
+        height: 260px;
+    }
+
+    .lp-resultScore {
+        font-size: 4rem;
+    }
+
+    .lp-heroTitle {
+        font-size: 2.5rem;
+    }
+
+    .lp-nav {
+        padding: 0.7rem 1rem;
+    }
+
+    .lp-logo {
+        font-size: 1.15rem;
+        white-space: nowrap;
+    }
+
+    .lp-navRight {
+        gap: 0.5rem;
+    }
+
+    .lp-navRight .lp-button {
+        padding: 0.55rem 1.1rem;
+        font-size: 0.85rem;
+        border-radius: 10px;
+    }
+
+    .lp-navLinks {
+        display: none;
+    }
+
+    .lp-announcementBanner {
+        padding: 0.5rem 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .lp-announcementInner {
+        justify-content: flex-start;
+        gap: 0.35rem 0.6rem;
+    }
+
+    .lp-announcementLabel {
+        display: none;
+    }
+
+    .lp-announcementText {
+        font-size: 0.78rem;
+        line-height: 1.35;
+    }
+
+    .lp-announcementCta {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.8rem;
+    }
+
+    .lp-ticker {
+        gap: 4rem;
+    }
+
+    .lp-sectionTitle {
+        font-size: 2rem;
+    }
+
+    .lp-booksGrid {
+        gap: 1.25rem;
+    }
+
+    .lp-resourcesGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .lp-courseGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .lp-section {
+        padding: 4rem 1.5rem;
+    }
+
+    .lp-contactStrip {
+        padding: 3rem 1.5rem;
+    }
+
+    .lp-contactTitle {
+        font-size: 1.8rem;
+    }
+}
+
+/* ── 3D Book Cards ── */
+@keyframes bookFloat {
+    0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+    50%       { transform: rotate(-1.5deg) translateY(-10px); }
+}
+
+.lp-bookCard3D {
+    animation: bookFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 24px rgba(0,0,0,0.22));
+    transition: filter 0.3s;
+}
+
+.lp-bookCard3D:hover {
+    animation-play-state: paused;
+    filter: drop-shadow(0 20px 48px rgba(0,53,107,0.4));
+}
+
+.lp-booksGrid {
+    display: flex;
+    gap: 1.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ── Trial Section ── */
+@keyframes trialBgShift {
+    0%, 100% { background-position: 0% 50%; }
+    50%       { background-position: 100% 50%; }
+}
+
+@keyframes trialFadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.lp-trialSection {
+    padding: 6rem 1.5rem;
+    background: linear-gradient(-45deg, #001226, #001F3F, #00294F, #001F3F);
+    background-size: 400% 400%;
+    animation: trialBgShift 14s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.lp-trialSection::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(143,190,232,0.1) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+}
+
+.lp-trialInner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.lp-trialLeft {
+    color: white;
+    animation: trialFadeUp 0.7s ease both;
+}
+
+.lp-trialOverline {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #8FBEE8;
+    margin-bottom: 1rem;
+}
+
+.lp-trialHeading {
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+}
+
+.lp-trialDesc {
+    color: rgba(255,255,255,0.55);
+    line-height: 1.75;
+    margin: 0 0 2.25rem;
+    font-size: 0.98rem;
+    max-width: 380px;
+}
+
+.lp-trialStats {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.lp-trialStatVal {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #8FBEE8;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.lp-trialStatLabel {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.lp-trialCard {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 1.5rem;
+    padding: 2.25rem;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    animation: trialFadeUp 0.7s 0.15s ease both;
+}
+
+.lp-trialCardTitle {
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0 0 0.3rem;
+}
+
+.lp-trialCardSub {
+    color: rgba(255,255,255,0.38);
+    font-size: 0.83rem;
+    margin: 0 0 1.75rem;
+}
+
+.lp-trialLabel {
+    display: block;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+}
+
+.lp-trialInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem 1rem;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 0.65rem;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: inherit;
+}
+
+.lp-trialInput:focus {
+    border-color: rgba(21,101,192,0.7);
+    background: rgba(255,255,255,0.1);
+}
+
+.lp-trialInput::placeholder {
+    color: rgba(255,255,255,0.22);
+}
+
+.lp-trialBtn {
+    width: 100%;
+    padding: 0.95rem;
+    background: linear-gradient(135deg, #1565C0 0%, #00356B 100%);
+    color: white;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.01em;
+    font-family: inherit;
+}
+
+.lp-trialBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(21,101,192,0.45);
+}
+
+.lp-trialBtn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.lp-trialBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.lp-trialNote {
+    text-align: center;
+    color: rgba(255,255,255,0.28);
+    font-size: 0.77rem;
+    margin: 0;
+}
+
+.lp-trialError {
+    color: #f87171;
+    font-size: 0.83rem;
+    margin: 0;
+}
+
+/* ── Mock card list inside trial card ───────────────────────────── */
+.lp-trialNameInput {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 0.75rem;
+    padding: 0.65rem 1rem;
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+    margin-bottom: 0.75rem;
+}
+.lp-trialNameInput::placeholder { color: rgba(255,255,255,0.3); }
+.lp-trialNameInput:focus { border-color: rgba(74,144,217,0.5); }
+
+.lp-mockList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+}
+
+.lp-mockRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 0.875rem;
+    padding: 0.8rem 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+}
+.lp-mockRow:hover {
+    border-color: rgba(74,144,217,0.35);
+    transform: translateY(-2px);
+}
+
+.lp-mockRowInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.lp-mockRowTitle {
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+}
+
+.lp-mockRowMeta {
+    color: rgba(255,255,255,0.38);
+    font-size: 0.78rem;
+}
+
+.lp-mockRowBtn {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #00356B, #4A90D9);
+    color: #fff;
+    border: none;
+    border-radius: 0.6rem;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    white-space: nowrap;
+}
+.lp-mockRowBtn:hover:not(:disabled) {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+.lp-mockRowBtn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .lp-trialInner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+/* ── Pricing Section ─────────────────────────────────────────── */
+@keyframes pricingSlideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes featuredGlow {
+    0%, 100% { box-shadow: 0 0 40px rgba(0,53,107,0.25), 0 0 0 1px rgba(74,144,217,0.35); }
+    50%       { box-shadow: 0 0 70px rgba(0,53,107,0.45), 0 0 0 1px rgba(74,144,217,0.55); }
+}
+
+.lp-pricingSection {
+    padding: 6rem 2rem;
+    background: #001F3F;
+    position: relative;
+    overflow: hidden;
+}
+
+.lp-pricingSection::before {
+    content: '';
+    position: absolute;
+    top: -160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(0,53,107,0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.lp-pricingInner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.lp-pricingLabel {
+    display: inline-block;
+    background: rgba(0,53,107,0.18);
+    color: #4A90D9;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(74,144,217,0.25);
+    margin-bottom: 1.25rem;
+}
+
+.lp-pricingTitle {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: #fff;
+    text-align: center;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.03em;
+}
+
+.lp-pricingSubtitle {
+    color: #94a3b8;
+    text-align: center;
+    margin: 0 auto 3.5rem;
+    max-width: 520px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.lp-pricingGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.lp-pricingCard {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1.75rem;
+    padding: 2.25rem 2rem;
+    position: relative;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lp-pricingCard:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.18);
+}
+
+.lp-pricingCardFeatured {
+    background: linear-gradient(145deg, rgba(0,53,107,0.28), rgba(21,101,192,0.14));
+    border-color: rgba(74,144,217,0.5);
+    transform: scale(1.03);
+    animation: featuredGlow 3.5s ease-in-out infinite;
+}
+
+.lp-pricingCardFeatured:hover {
+    transform: scale(1.03) translateY(-4px);
+}
+
+.lp-featuredBadge {
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #00356B, #4A90D9);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 1.25rem;
+    border-radius: 0 0 0.75rem 0.75rem;
+}
+
+.lp-pricingTier {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4A90D9;
+    margin: 0 0 0.75rem;
+}
+
+.lp-pricingPrice {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    margin: 0 0 0.25rem;
+}
+
+.lp-pricingAmount {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.lp-pricingCurrency {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.lp-pricingDuration {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0 0 1.5rem;
+}
+
+.lp-pricingDivider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin: 1.5rem 0;
+}
+
+.lp-pricingFeatures {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.lp-pricingFeatures li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+
+.lp-pricingFeatures li::before {
+    content: '✓';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    min-width: 1.25rem;
+    background: rgba(0,53,107,0.25);
+    color: #4A90D9;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: 800;
+}
+
+.lp-pricingBtn {
+    display: block;
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.875rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.lp-pricingBtnPrimary {
+    background: linear-gradient(135deg, #00356B, #4A90D9);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0,53,107,0.35);
+}
+
+.lp-pricingBtnPrimary:hover {
+    box-shadow: 0 6px 28px rgba(0,53,107,0.5);
+    transform: translateY(-1px);
+}
+
+.lp-pricingBtnOutline {
+    background: transparent;
+    color: #cbd5e1;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.lp-pricingBtnOutline:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.25);
+    color: #fff;
+}
+
+.lp-countdownBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(251,191,36,0.12);
+    border: 1px solid rgba(251,191,36,0.25);
+    color: #fbbf24;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+.lp-pricingNote {
+    text-align: center;
+    color: #475569;
+    font-size: 0.82rem;
+    margin-top: 2.5rem;
+}
+
+/* A guest who paid (or started to) on an earlier visit: the way back to registering. */
+.lp-pricingResume {
+    display: block;
+    max-width: 520px;
+    margin: 2rem auto 0;
+    padding: 0.85rem 1.25rem;
+    border-radius: 0.875rem;
+    border: 1px dashed rgba(143,190,232,0.45);
+    background: rgba(74,144,217,0.1);
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lp-pricingResume span {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #8fbee8;
+}
+
+.lp-pricingResume:hover {
+    background: rgba(74,144,217,0.18);
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .lp-pricingGrid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+    .lp-pricingCardFeatured {
+        transform: none;
+        order: -1;
+    }
+    .lp-pricingCardFeatured:hover {
+        transform: translateY(-4px);
+    }
+}
+
+/* ── Angular port additions ──────────────────────────────────────────────────
+   React set --book-delay through an inline style object. Angular cannot bind a
+   custom property as cheaply, and the shelf only ever has seven covers, so the
+   seven delays are spelled out as classes. The values are i * 0.07s for the four
+   Math covers and (i + 4) * 0.07s for the three English ones — the same ramp.
+   ───────────────────────────────────────────────────────────────────────── */
+.lp-bookDelay0 { --book-delay: 0s; }
+.lp-bookDelay1 { --book-delay: 0.07s; }
+.lp-bookDelay2 { --book-delay: 0.14s; }
+.lp-bookDelay3 { --book-delay: 0.21s; }
+.lp-bookDelay4 { --book-delay: 0.28s; }
+.lp-bookDelay5 { --book-delay: 0.35s; }
+.lp-bookDelay6 { --book-delay: 0.42s; }
+
+/* The Standard entry trial: duration is the offer, not a visitor-expiry countdown. */
+.lp-announcementBanner.lp-entryBanner{background:#f0dba9;color:#132e49;box-shadow:none;padding-top:.65rem;padding-bottom:.65rem}
+.lp-entryBanner .lp-announcementText{font-size:12px;opacity:1}.lp-entryBanner .lp-announcementText strong{font-weight:650}
+.lp-entryDuration{display:inline-flex;align-items:center;gap:7px;background:#173b5d;color:#f7eacb;padding:7px 11px;border-radius:5px;font-size:10px;font-weight:650;letter-spacing:.08em;white-space:nowrap}
+.lp-entryDot{width:5px;height:5px;border-radius:50%;background:#c6dfa6;display:inline-block;flex-shrink:0}
+.lp-entryBannerCta{display:inline-flex;align-items:center;gap:16px;background:#163b5f;color:#fff;padding:8px 14px;border-radius:5px;text-decoration:none;font-size:11px;font-weight:600;white-space:nowrap}.lp-entryBannerCta:hover{background:#0a2b49}
+.lp-entryBanner .lp-announcementClose{color:#173b5d}
+.lp-heroTrialTag{display:inline-flex;align-items:center;gap:10px;color:#284b66;background:#eef3f3;border:1px solid #dce6e8;border-radius:6px;padding:9px 12px;margin-bottom:23px;text-decoration:none;font-size:11px;font-weight:550}
+.lp-heroTrialTag .lp-entryDot{background:#548b6b}.lp-heroTrialTag:hover{background:#e5eeee}
+.lp-heroTrialNote{font-size:11px;line-height:1.8;color:#6e7d8a;margin-top:17px}
+.lp-tourLink{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:6px 14px 6px 6px;border:1px solid rgb(0 53 107 / .16);border-radius:999px;background:rgb(255 255 255 / .7);color:#00356b;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s}
+.lp-tourLink:hover{background:#fff;border-color:rgb(0 53 107 / .35);transform:translateY(-1px)}
+.lp-tourLink:focus-visible{outline:2px solid #00356b;outline-offset:3px}
+.lp-tourPlay{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#00356b;color:#fff}
+.lp-tourPlay svg{width:12px;height:12px;margin-left:2px;fill:currentColor}
+.lp-tourLen{font-size:12px;font-weight:500;color:#6e7d8a}
+@media(prefers-reduced-motion:reduce){.lp-tourLink{transition:none}.lp-tourLink:hover{transform:none}}
+.lp-heroSection{padding-top:max(10rem,calc(var(--lp-topbar-h,84px) + 42px))}
+@media(max-width:640px){.lp-entryBanner .lp-announcementInner{justify-content:flex-start;gap:8px;padding-right:12px}.lp-entryBanner .lp-announcementText{display:none}.lp-entryDuration{padding:6px 8px;font-size:9px}.lp-entryBannerCta{font-size:10px;padding:7px 10px;margin-left:auto;gap:9px}.lp-heroTrialTag{font-size:10px;gap:7px;margin-bottom:19px}.lp-heroTrialNote{font-size:10px}}
+
+.lp-entryHero .lp-heroTitle{font-size:clamp(2.6rem,5.5vw,4.75rem);line-height:1.08;letter-spacing:-.04em}
+
+@media (max-width: 1024px) {
+    .lp-entryHero .lp-heroImageCol { order: 0; }
+    .lp-entryHero .lp-heroGrid { gap: 2.5rem; }
+    .lp-entryHero { padding-top: calc(var(--lp-topbar-h, 116px) + 28px); }
+}

@@ -1,0 +1,17 @@
+{
+  "rendering": "Actual Angular build, mocked API and demonstration accounts; no production requests",
+  "checks": [
+    "Login validates required fields",
+    "Password visibility toggle works",
+    "Login errors are displayed inline",
+    "Trial result destination survives sign-in/signup switch",
+    "Mismatched passwords cannot advance signup",
+    "Signup preserves required contact fields and signs in automatically",
+    "Paid checkout claim takes precedence over trial advertising",
+    "Paid signup sends the claim and returns to the dashboard without another checkout",
+    "Checker signs in directly to its role home",
+    "Phone hero places the trial action before testimonials and within the first viewport",
+    "Disabled trial is not advertised on hero or signup"
+  ],
+  "errors": []
+}

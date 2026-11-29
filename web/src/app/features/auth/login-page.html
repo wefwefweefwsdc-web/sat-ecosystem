@@ -1,0 +1,104 @@
+<div class="auth-page">
+  <div class="auth-side">
+    <header class="auth-top">
+      <a routerLink="/" class="auth-logo" aria-label="SAT Ecosystem home"
+        ><img src="/apple-touch-icon.png" alt="" width="32" height="32" />SAT Ecosystem</a
+      >
+      <a routerLink="/" class="auth-back">Back to website</a>
+    </header>
+    <main class="auth-main">
+      <section class="auth-form" aria-labelledby="login-title">
+        <h1 id="login-title">Sign in</h1>
+        <p class="auth-intro">
+          New to SAT Ecosystem?
+          <a routerLink="/register" [queryParams]="nextParams">Create an account</a>
+        </p>
+        @if (buying) {
+          <div class="auth-offer">
+            <div>
+              <strong>Continue with {{ buying }}</strong>
+              <p>The checkout you picked opens after you sign in.</p>
+            </div>
+          </div>
+        }
+        @if (formError()) {
+          <p class="auth-error auth-error-box" role="alert">{{ formError() }}</p>
+        }
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="auth-field">
+            <label for="email">Email address</label>
+            <input
+              class="auth-input"
+              id="email"
+              type="email"
+              formControlName="email"
+              autocomplete="username"
+              inputmode="email"
+              placeholder="you@example.com"
+              [attr.aria-invalid]="!!error('email')"
+              [attr.aria-describedby]="error('email') ? 'email-error' : null"
+            />
+            @if (error('email'); as message) {
+              <p id="email-error" class="auth-error" role="alert">{{ message }}</p>
+            }
+          </div>
+          <div class="auth-field">
+            <div class="auth-field-head">
+              <label for="password">Password</label
+              ><a routerLink="/forgot-password">Forgot password?</a>
+            </div>
+            <div class="auth-password">
+              <input
+                class="auth-input"
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="password"
+                autocomplete="current-password"
+                [attr.aria-invalid]="!!error('password')"
+                [attr.aria-describedby]="error('password') ? 'password-error' : null"
+              />
+              <button
+                class="auth-toggle"
+                type="button"
+                (click)="showPassword.set(!showPassword())"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                [attr.aria-pressed]="showPassword()"
+              >
+                {{ showPassword() ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+            @if (error('password'); as message) {
+              <p id="password-error" class="auth-error" role="alert">{{ message }}</p>
+            }
+          </div>
+          <button class="auth-primary" type="submit" [disabled]="pending()">
+            @if (pending()) {
+              <svg [appIcon]="LoaderCircle" class="animate-spin" aria-hidden="true"></svg>
+            }
+            {{ pending() ? 'Signing in...' : 'Sign in' }}
+          </button>
+        </form>
+        @if (entryTrial.hours(); as hours) {
+          <p class="auth-note">
+            Eligible students get {{ hours }} hours of Standard free, once per account.
+          </p>
+        }
+      </section>
+    </main>
+    <footer class="auth-foot">
+      <span>&copy; SAT Ecosystem</span>
+      <a routerLink="/privacy">Privacy policy</a>
+    </footer>
+  </div>
+  <figure class="auth-photo">
+    <img
+      src="/hero-classroom.jpg"
+      alt="Pupils at iMacs in the SAT Ecosystem classroom while a proctor watches from the back"
+      loading="lazy"
+    />
+    <figcaption>
+      Weekly mock test in our classroom.
+      <span>Pupils take it on the same platform you are signing in to.</span>
+    </figcaption>
+  </figure>
+</div>

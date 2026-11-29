@@ -1,0 +1,188 @@
+<div appGroundSpotlight class="student-ground min-h-screen bg-background flex flex-col">
+  <div class="ground-dots" aria-hidden="true"></div>
+  <header class="border-b bg-card/95 backdrop-blur-sm shadow-sm sticky top-0 z-50 dark:bg-background/75 dark:backdrop-blur-md dark:shadow-none">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex min-w-0 items-center gap-3 lg:gap-4 xl:gap-8">
+        <a routerLink="/dashboard" class="flex shrink-0 items-center gap-2 group">
+          <div class="w-8 h-8 rounded-md bg-primary flex items-center justify-center shrink-0">
+            <span class="text-primary-foreground text-[11px] font-black tracking-tight leading-none">SAT</span>
+          </div>
+          <span class="hidden sm:block md:hidden lg:block text-base font-semibold text-foreground tracking-tight">Ecosystem</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-0.5 xl:gap-1">
+          @for (item of navItems; track item.href) {
+            <a [routerLink]="item.href" [class]="navClass(item.href)">
+              <svg [appIcon]="item.icon" class="hidden h-4 w-4 shrink-0 lg:block"></svg>
+              {{ item.label }}
+            </a>
+          }
+        </nav>
+      </div>
+
+      <div class="ml-2 flex shrink-0 items-center gap-2 lg:gap-3 xl:gap-4">
+        <div class="hidden min-[1120px]:flex items-center gap-3 text-muted-foreground">
+          <a [href]="social.telegram" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">
+            <svg [appIcon]="Send" class="h-4 w-4"></svg>
+          </a>
+          <a [href]="social.instagram" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">
+            <svg [appIcon]="Instagram" class="h-4 w-4"></svg>
+          </a>
+          <a [href]="social.youtube" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">
+            <svg [appIcon]="Youtube" class="h-4 w-4"></svg>
+          </a>
+        </div>
+
+        <app-notification-bell
+          [replies]="true"
+          [pollMs]="300000"
+          buttonClass="relative flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+          iconClass="h-4 w-4"
+          panelClass="fixed inset-x-3 top-[4.25rem] z-50 overflow-hidden rounded-xl border bg-card shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-11 sm:w-80"
+        />
+
+        <button
+          type="button"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+          (click)="theme.toggle()"
+          [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          [attr.title]="theme.mode() === 'dark' ? 'Light mode' : 'Dark mode'"
+        >
+          @if (theme.mode() === 'dark') {
+            <svg [appIcon]="Sun" class="h-4 w-4"></svg>
+          } @else {
+            <svg [appIcon]="Moon" class="h-4 w-4"></svg>
+          }
+        </button>
+
+        <app-dropdown-menu align="end" contentClass="w-56">
+          <button appButton appDropdownTrigger variant="ghost" class="relative h-10 w-10 rounded-full">
+            <app-avatar
+              class="h-10 w-10 border-2 border-primary/10"
+              [src]="user()?.avatar_url"
+              [alt]="user()?.full_name || 'Student'"
+              fallbackClass="bg-primary/5 text-primary font-semibold"
+            >{{ avatarFallback() }}</app-avatar>
+          </button>
+          <div appDropdownMenuLabel class="font-normal">
+            <div class="flex flex-col space-y-1">
+              <p class="text-sm font-medium">{{ user()?.full_name }}</p>
+              <p class="text-xs text-muted-foreground">{{ user()?.email }}</p>
+              @if (plan(); as p) {
+                <span appBadge variant="outline" [class]="planBadgeClass(p)">
+                  <svg [appIcon]="Crown" class="w-3 h-3"></svg>
+                  {{ planBadgeText(p) }}
+                </span>
+              }
+            </div>
+          </div>
+          <app-dropdown-menu-separator />
+          <a appDropdownMenuItem routerLink="/dashboard">
+            <svg [appIcon]="LayoutDashboard" class="mr-2 h-4 w-4"></svg>
+            Dashboard
+          </a>
+          <a appDropdownMenuItem routerLink="/profile">
+            <svg [appIcon]="User" class="mr-2 h-4 w-4"></svg>
+            Profile
+          </a>
+          <a appDropdownMenuItem routerLink="/settings">
+            <svg [appIcon]="Settings" class="mr-2 h-4 w-4"></svg>
+            Settings
+          </a>
+          <div appDropdownMenuItem (click)="tourOpen.set(true)">
+            <svg [appIcon]="Compass" class="mr-2 h-4 w-4"></svg>
+            Site guide
+          </div>
+          @if (!plan() || plan()?.expired) {
+            <div appDropdownMenuItem class="text-primary focus:text-primary" (click)="upgradeOpen.set(true)">
+              <svg [appIcon]="Crown" class="mr-2 h-4 w-4"></svg>
+              Buy a plan
+            </div>
+          }
+          <app-dropdown-menu-separator />
+          <div appDropdownMenuItem class="text-red-600 focus:text-red-600" (click)="logout()">
+            <svg [appIcon]="LogOut" class="mr-2 h-4 w-4"></svg>
+            Log out
+          </div>
+        </app-dropdown-menu>
+
+        <button
+          type="button"
+          class="md:hidden p-2 rounded-lg hover:bg-muted transition-colors"
+          (click)="mobileOpen.set(!mobileOpen())"
+          aria-label="Toggle menu"
+        >
+          @if (mobileOpen()) {
+            <svg [appIcon]="X" class="h-5 w-5"></svg>
+          } @else {
+            <svg [appIcon]="Menu" class="h-5 w-5"></svg>
+          }
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="md:hidden border-t bg-card overflow-hidden transition-all duration-200 ease-out"
+      [class]="mobileOpen() ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0 pointer-events-none'"
+    >
+      <nav class="px-4 py-3 space-y-1">
+        @for (item of navItems; track item.href) {
+          <a [routerLink]="item.href" [class]="mobileNavClass(item.href)" (click)="mobileOpen.set(false)">
+            <svg [appIcon]="item.icon" class="h-4 w-4"></svg>
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 pb-14 md:pb-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div appRouteFade>
+        <router-outlet />
+      </div>
+    </div>
+  </main>
+
+  <nav
+    class="fixed bottom-0 inset-x-0 md:hidden border-t bg-card/95 backdrop-blur-sm dark:bg-background/80 dark:backdrop-blur-md z-40 flex items-center justify-around h-14 pb-[env(safe-area-inset-bottom)]"
+  >
+    @for (item of bottomNavItems; track item.href) {
+      <a [routerLink]="item.href" [class]="bottomNavClass(item.href)">
+        <svg [appIcon]="item.icon" class="h-5 w-5"></svg>
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+
+  <footer class="border-t bg-card py-6 mt-auto dark:bg-transparent">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground"
+    >
+      <p>© {{ year }} SAT Ecosystem. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a [href]="social.telegram" target="_blank" rel="noopener noreferrer" class="hover:text-foreground transition-colors">
+          <svg [appIcon]="Send" class="h-4 w-4"></svg>
+        </a>
+        <a [href]="social.instagram" target="_blank" rel="noopener noreferrer" class="hover:text-foreground transition-colors">
+          <svg [appIcon]="Instagram" class="h-4 w-4"></svg>
+        </a>
+        <a [href]="social.youtube" target="_blank" rel="noopener noreferrer" class="hover:text-foreground transition-colors">
+          <svg [appIcon]="Youtube" class="h-4 w-4"></svg>
+        </a>
+        <button type="button" class="hover:text-foreground transition-colors" (click)="helpOpen.set(true)">Help</button>
+        <button type="button" class="hover:text-foreground transition-colors" (click)="tourOpen.set(true)">Guide</button>
+      </div>
+    </div>
+  </footer>
+
+  <app-help-dialog [open]="helpOpen()" (openChange)="helpOpen.set($event)" />
+  <app-report-reply-popup />
+  <app-unpaid-feedback-prompt />
+  @defer (on idle) {
+    <app-site-tour [auto]="path() === '/dashboard'" [(open)]="tourOpen" (buy)="upgradeOpen.set(true)" />
+  }
+  @defer (when upgradeOpen()) {
+    <app-upgrade-modal [(open)]="upgradeOpen" />
+  }
+</div>

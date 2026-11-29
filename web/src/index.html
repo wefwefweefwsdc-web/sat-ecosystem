@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <title>SAT Ecosystem</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="J4ZOAyRwPXFPMe1lARZqo386nlNCyVMjv9XztCzFTuI" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Premium Fonts: Inter for UI, Source Serif 4 for reading content -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      The boot splash: what shows while the app's JavaScript loads, instead of a white page.
+      It lives inside <app-root>, so Angular wipes it the moment the app renders. It fades in
+      after a beat, so a fast load never shows it at all.
+    -->
+    <style>
+      .boot {
+        --boot-muted: hsl(215 16% 47%);
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: hsl(220 20% 97%);
+        color: hsl(222 47% 11%);
+        font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      .boot-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        animation: boot-in 0.45s ease-out 0.18s backwards;
+      }
+      .boot-mark { display: flex; align-items: center; gap: 10px; }
+      .boot-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: #00356b;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        box-shadow: 0 10px 24px -10px rgba(0, 53, 107, 0.6);
+      }
+      .boot-word { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+      .boot-sheet {
+        display: grid;
+        gap: 10px;
+        padding: 16px 18px;
+        border: 1px solid hsl(220 16% 88%);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 12px 32px -18px rgba(0, 30, 70, 0.25);
+      }
+      .boot-row { display: flex; align-items: center; gap: 10px; }
+      .boot-num {
+        width: 12px;
+        text-align: right;
+        font: 600 11px 'JetBrains Mono', ui-monospace, monospace;
+        color: var(--boot-muted);
+      }
+      .boot-b {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1.5px solid hsl(218 14% 80%);
+        color: var(--boot-muted);
+        font-size: 10px;
+        font-weight: 600;
+      }
+      .boot-b span { position: relative; }
+      .boot-b.m::before {
+        content: '';
+        position: absolute;
+        inset: -1.5px;
+        border-radius: 50%;
+        background: #00356b;
+        transform: scale(0);
+        animation: boot-fill 2.4s ease-in-out infinite;
+        animation-delay: var(--d);
+      }
+      .boot-b.m span { animation: boot-ink 2.4s ease-in-out infinite; animation-delay: var(--d); }
+
+      /* The student area's dark mode, when that is what this visitor chose. */
+      .boot.boot-dark { --boot-muted: hsl(213 20% 65%); background: #061223; color: hsl(213 30% 92%); }
+      .boot-dark .boot-badge { background: hsl(212 80% 52%); box-shadow: none; }
+      .boot-dark .boot-sheet { background: hsl(213 58% 10%); border-color: hsl(213 40% 20%); box-shadow: none; }
+      .boot-dark .boot-b { border-color: hsl(213 30% 30%); }
+      .boot-dark .boot-b.m::before { background: hsl(212 80% 52%); }
+
+      @keyframes boot-in { from { opacity: 0; transform: translateY(6px); } }
+      @keyframes boot-fill {
+        0%, 12% { transform: scale(0); }
+        30%, 78% { transform: scale(1); }
+        92%, 100% { transform: scale(0); }
+      }
+      @keyframes boot-ink {
+        0%, 18% { color: var(--boot-muted); }
+        30%, 78% { color: #fff; }
+        90%, 100% { color: var(--boot-muted); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-inner, .boot-b.m span { animation: none; }
+        .boot-b.m::before { animation: none; transform: scale(1); }
+        .boot-b.m span { color: #fff; }
+      }
+    </style>
+  </head>
+  <body>
+    <app-root>
+      <div class="boot" id="boot" role="status" aria-label="SAT Ecosystem is loading">
+        <div class="boot-inner">
+          <div class="boot-mark">
+            <div class="boot-badge">SAT</div>
+            <div class="boot-word">Ecosystem</div>
+          </div>
+          <div class="boot-sheet" aria-hidden="true">
+            <div class="boot-row">
+              <span class="boot-num">1</span>
+              <span class="boot-b"><span>A</span></span>
+              <span class="boot-b m" style="--d: 0s"><span>B</span></span>
+              <span class="boot-b"><span>C</span></span>
+              <span class="boot-b"><span>D</span></span>
+            </div>
+            <div class="boot-row">
+              <span class="boot-num">2</span>
+              <span class="boot-b"><span>A</span></span>
+              <span class="boot-b"><span>B</span></span>
+              <span class="boot-b"><span>C</span></span>
+              <span class="boot-b m" style="--d: 0.35s"><span>D</span></span>
+            </div>
+            <div class="boot-row">
+              <span class="boot-num">3</span>
+              <span class="boot-b m" style="--d: 0.7s"><span>A</span></span>
+              <span class="boot-b"><span>B</span></span>
+              <span class="boot-b"><span>C</span></span>
+              <span class="boot-b"><span>D</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        // Dark only where the app itself would be dark: the student area, for a visitor who chose it.
+        try {
+          var bootPath = location.pathname;
+          var studentArea = /^\/(dashboard|study-plan|leaderboard|results|review|drill|courses|mock-exams|books|vocabulary|math-vocab|questions|classes|profile|settings)(\/|$)/;
+          if (localStorage.getItem('sat-theme') === 'dark' && studentArea.test(bootPath)) {
+            document.getElementById('boot').className += ' boot-dark';
+          }
+        } catch (e) {}
+      </script>
+    </app-root>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1180" viewBox="0 0 1760 1180">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="#00356B"/></marker></defs>
+<rect width="1760" height="1180" fill="#F4F6FA"/>
+<line x1="880" y1="204" x2="880" y2="218" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<line x1="880" y1="302" x2="880" y2="316" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<line x1="880" y1="400" x2="880" y2="414" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<line x1="880" y1="498" x2="880" y2="512" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<line x1="880" y1="596" x2="880" y2="610" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<line x1="880" y1="694" x2="880" y2="708" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<line x1="880" y1="792" x2="880" y2="806" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<line x1="880" y1="890" x2="880" y2="904" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<line x1="880" y1="988" x2="880" y2="1002" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<line x1="530" y1="671" x2="590" y2="671" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="560" y="662" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#00356B" text-anchor="middle">401</text>
+<line x1="1170" y1="260" x2="1230" y2="260" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1200" y="251" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#00356B" text-anchor="middle">throw</text>
+<line x1="1465" y1="416" x2="1465" y2="452" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1475" y="438" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#00356B" text-anchor="start">500</text>
+<line x1="1465" y1="782" x2="1465" y2="818" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="60" y="42" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="650" fill="#00356B" text-anchor="start">One request, end to end</text>
+<text x="60" y="78" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5A6B7C" text-anchor="start">GET /api/v1/attempts/4812   ·   Authorization: Bearer &lt;access token&gt;   —   the happy path down the middle, the two branches that matter on either side</text>
+<rect x="590" y="120" width="580" height="84" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="606" y="150" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">1.  Bun.serve :3000</text>
+<text x="606" y="172" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">the request arrives at the container</text>
+<rect x="590" y="218" width="580" height="84" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="606" y="248" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">2.  requestId()</text>
+<text x="606" y="270" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">attaches X-Request-Id; the same id is echoed in the log line and in any crash alert</text>
+<rect x="590" y="316" width="580" height="84" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="606" y="346" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">3.  rateLimit()</text>
+<text x="606" y="368" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">60/min per IP. CF-Connecting-IP and X-Forwarded-For are trusted only from a private</text>
+<text x="606" y="386" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">peer — otherwise the socket address wins</text>
+<rect x="590" y="414" width="580" height="84" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="606" y="444" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">4.  faultWatch()  ·  trafficStats()</text>
+<text x="606" y="466" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">watches the status on the way out; counts one daily unique visit as a salted</text>
+<text x="606" y="484" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">hash — no IP is ever stored</text>
+<rect x="590" y="512" width="580" height="84" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="606" y="542" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">5.  Hono router → modules/attempts/routes.ts</text>
+<text x="606" y="564" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">the router is built once at boot; handlers stay thin</text>
+<rect x="590" y="610" width="580" height="84" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="606" y="640" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">6.  currentUser</text>
+<text x="606" y="662" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">verifies the JWT (HS256; sub / exp / iat / type), loads the user row,</text>
+<text x="606" y="680" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">attaches it to the context</text>
+<rect x="590" y="708" width="580" height="84" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="606" y="738" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">7.  requireRoles(...)</text>
+<text x="606" y="760" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">student | teacher | admin | head_counselor — the role guard the old</text>
+<text x="606" y="778" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">FastAPI dependency became</text>
+<rect x="590" y="806" width="580" height="84" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="606" y="836" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">8.  validate('json' | 'query', schema)</text>
+<text x="606" y="858" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">Zod schemas from packages/contracts, shared byte-for-byte with the</text>
+<text x="606" y="876" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">Angular client</text>
+<rect x="590" y="904" width="580" height="84" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="606" y="934" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">9.  service.ts → Drizzle → PostgreSQL</text>
+<text x="606" y="956" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">every query lives in the module's service; the route handler</text>
+<text x="606" y="974" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">only shapes the answer</text>
+<rect x="590" y="1002" width="580" height="84" rx="10" fill="#E6F3ED" stroke="#186B50" stroke-width="1.25"/>
+<text x="606" y="1032" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#186B50" text-anchor="start">10.  200  ·  application/json</text>
+<text x="606" y="1054" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">the response shape mobile and the old React client already expect</text>
+<rect x="60" y="528" width="470" height="286" rx="10" fill="#E8EEF7" stroke="#00356B" stroke-width="1.25"/>
+<text x="76" y="558" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#00356B" text-anchor="start">401 → single-flight refresh</text>
+<text x="76" y="580" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">web/src/app/core/auth/auth.interceptor.ts</text>
+<text x="76" y="616" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">One 401 starts exactly one refresh; every request that</text>
+<text x="76" y="634" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">arrives meanwhile is queued and replayed after it.</text>
+<text x="76" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">POST /api/v1/auth/refresh</text>
+<text x="76" y="688" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">   web    → refresh_token cookie, path=/api/v1/auth</text>
+<text x="76" y="706" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">   mobile → the same token in the JSON body</text>
+<text x="76" y="742" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">The stored SHA-256 hash in refresh_tokens is rotated on</text>
+<text x="76" y="760" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">every use. Only a failed refresh redirects to</text>
+<text x="76" y="778" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">/login?expired=true — and never during an exam.</text>
+<rect x="1230" y="120" width="470" height="296" rx="10" fill="#FBECEB" stroke="#A8322C" stroke-width="1.25"/>
+<text x="1246" y="150" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#A8322C" text-anchor="start">The two error shapes</text>
+<text x="1246" y="172" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">api/src/lib/errors.ts</text>
+<text x="1246" y="208" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">thrown ApiError      →  { &quot;detail&quot;: &quot;Test not found&quot; }</text>
+<text x="1246" y="226" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">Zod rejection (422)  →  { &quot;detail&quot;: [ … ] }</text>
+<text x="1246" y="244" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">unhandled throw      →  500, and the body is the plain</text>
+<text x="1246" y="262" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">                        text  Internal Server Error</text>
+<text x="1246" y="280" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">                        content-type: text/plain; charset=utf-8</text>
+<text x="1246" y="316" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">The last one is byte-exact on purpose: it is what uvicorn</text>
+<text x="1246" y="334" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">sent, and mobile has been reading it for a year. The</text>
+<text x="1246" y="352" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">rewrite reproduces the old behaviour rather than</text>
+<text x="1246" y="370" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">improving it — FastAPI is the oracle wherever the two</text>
+<text x="1246" y="388" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">disagree.</text>
+<rect x="1230" y="452" width="470" height="330" rx="10" fill="#FDF2E6" stroke="#B4671B" stroke-width="1.25"/>
+<text x="1246" y="482" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#B4671B" text-anchor="start">Every 500 becomes one Telegram message</text>
+<text x="1246" y="504" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">api/src/lib/alerts/</text>
+<text x="1246" y="540" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">Three ways a 500 is caught, and they agree through a flag</text>
+<text x="1246" y="558" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">so none of them reports twice:</text>
+<text x="1246" y="576" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">   onError            a handler threw</text>
+<text x="1246" y="594" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">   faultWatch()       a handler returned a 500</text>
+<text x="1246" y="612" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">   Bun.serve error()  it escaped Hono entirely</text>
+<text x="1246" y="648" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">Three valves keep the chat usable:</text>
+<text x="1246" y="666" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">   10-minute cooldown per fingerprint</text>
+<text x="1246" y="684" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">   20 messages per 10 minutes</text>
+<text x="1246" y="702" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">   a queue of 10 — what it drops rides out as a tally</text>
+<text x="1246" y="720" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">   on the next message that gets through</text>
+<text x="1246" y="756" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">Secrets are stripped from the finished string; the only</text>
+<text x="1246" y="774" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">thing said about the user is their id and role.</text>
+<rect x="1230" y="818" width="470" height="150" rx="10" fill="#E8EEF7" stroke="#00356B" stroke-width="1.25"/>
+<text x="1246" y="848" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#00356B" text-anchor="start">Browser crashes take the same path</text>
+<text x="1246" y="870" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">The Angular global ErrorHandler beacons the message, the</text>
+<text x="1246" y="888" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">first stack frames and the page path to</text>
+<text x="1246" y="906" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">POST /api/v1/telemetry/client-error — which always</text>
+<text x="1246" y="924" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">answers 204, is unauthenticated, and prints the page's</text>
+<text x="1246" y="942" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">claimed user as a claim. Only the path is reported, never</text>
+<text x="1246" y="960" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#0B1B2B" text-anchor="start">the query string: /reset-password?token=… is a real route.</text>
+<text x="60" y="1162" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">Rate limit, JWT claims, role names, error shapes and the refresh-token rotation are contract, not implementation detail: the Expo app talks to this same /api/v1 and was not changed by the rewrite.</text>
+</svg>

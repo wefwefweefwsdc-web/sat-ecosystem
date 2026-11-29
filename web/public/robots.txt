@@ -1,0 +1,18 @@
+# satecosystem.uz
+#
+# Four paths carry a secret in the URL itself and must never be fetched by a crawler:
+#   /s              a parent's copy of one pupil's mock result, authorised by ?t=<token>
+#   /trial/         a guest trial session, authorised by the token in the path
+#   /reset-password a password-reset token
+#   /investor       an investor share link, authorised by #t=<token> (the page also sets meta robots)
+#
+# The pages also send X-Robots-Tag: noindex, which is what actually keeps them out of an
+# index - this file only asks politely, and only of crawlers that read it. Neither stops
+# somebody who has the link.
+
+User-agent: *
+Disallow: /s
+Disallow: /trial/
+Disallow: /reset-password
+Disallow: /investor
+Allow: /

@@ -1,0 +1,50 @@
+# What never belongs in the build context. Two things matter most: node_modules, because the
+# image installs its own on Linux and a Windows tree copied over it would be both wrong and
+# enormous, and .env, because the secrets it holds are supplied by Railway at run time and must
+# not be baked into a layer.
+
+node_modules
+**/node_modules
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Build output. web/dist is produced inside the image; keeping a local one out avoids shipping a
+# stale SPA if the build is ever skipped.
+web/dist
+web/.angular
+dist
+*.tsbuildinfo
+
+# The old stack. Deleted from the repo at cutover; ignored here from the moment nothing in the
+# image needs it.
+backend
+frontend
+
+# Separate deploys of their own.
+mobile
+ocr-service
+
+# Repository furniture the server never reads.
+.git
+.gitignore
+.github
+.claude
+.vscode
+.idea
+docs
+*.md
+scripts
+
+# Local asset dumps — untracked, large, and not part of any build.
+1233.pdf
+COURSE PHOTO
+LOGIN REGISTER
+mockphoto
+
+# Junk
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+**/*.log

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1180" viewBox="0 0 1760 1180">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="#00356B"/></marker></defs>
+<rect width="1760" height="1180" fill="#F4F6FA"/>
+<line x1="252.5" y1="228" x2="252.5" y2="288" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="262.5" y="262" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#00356B" text-anchor="start">HTTPS · same origin</text>
+<line x1="670.5" y1="228" x2="670.5" y2="288" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="680.5" y="262" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#00356B" text-anchor="start">HTTPS · Bearer JWT</text>
+<line x1="1088.5" y1="228" x2="1088.5" y2="288" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1098.5" y="262" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#00356B" text-anchor="start">webhook</text>
+<line x1="1506.5" y1="228" x2="1506.5" y2="288" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="1516.5" y="262" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#00356B" text-anchor="start">JSON-RPC</text>
+<line x1="320" y1="892" x2="320" y2="950" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="330" y="925" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#00356B" text-anchor="start">Drizzle · postgres.js pool</text>
+<line x1="880" y1="892" x2="880" y2="950" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="890" y="925" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#00356B" text-anchor="start">proxied, body streamed, caller IP passed through</text>
+<line x1="1440" y1="892" x2="1440" y2="950" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1450" y="925" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#00356B" text-anchor="start">fetch</text>
+<line x1="1140" y1="1039" x2="1180" y2="1039" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="60" y="42" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="650" fill="#00356B" text-anchor="start">SAT Ecosystem — system architecture</text>
+<text x="60" y="78" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5A6B7C" text-anchor="start">satecosystem.uz  ·  Bun 1.3 + Hono 4 + Drizzle  ·  Angular 22  ·  PostgreSQL  ·  FastAPI OCR sidecar  ·  Expo mobile</text>
+<rect x="60" y="112" width="385" height="116" rx="10" fill="#E8EEF7" stroke="#00356B" stroke-width="1.25"/>
+<text x="76" y="142" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#00356B" text-anchor="start">Browser — Angular 22 SPA</text>
+<text x="76" y="164" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">web/ · standalone components, signals only</text>
+<text x="76" y="183" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">71 page components, lazy per feature area</text>
+<text x="76" y="202" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">Tailwind + Angular CDK · ~64k lines</text>
+<rect x="478" y="112" width="385" height="116" rx="10" fill="#E8EEF7" stroke="#00356B" stroke-width="1.25"/>
+<text x="494" y="142" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#00356B" text-anchor="start">Mobile — Expo / React Native</text>
+<text x="494" y="164" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">mobile/ · untouched by the rewrite</text>
+<text x="494" y="183" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">EXPO_PUBLIC_API_URL → the same /api/v1</text>
+<text x="494" y="202" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">same JWT, same contract, same database</text>
+<rect x="896" y="112" width="385" height="116" rx="10" fill="#E8EEF7" stroke="#00356B" stroke-width="1.25"/>
+<text x="912" y="142" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#00356B" text-anchor="start">Telegram users</text>
+<text x="912" y="164" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">SAT bot — student-facing</text>
+<text x="912" y="183" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">order bot — one message per book order</text>
+<text x="912" y="202" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">webhook → POST /api/v1/telegram/webhook</text>
+<rect x="1314" y="112" width="385" height="116" rx="10" fill="#E8EEF7" stroke="#00356B" stroke-width="1.25"/>
+<text x="1330" y="142" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#00356B" text-anchor="start">Payme — checkout.paycom.uz</text>
+<text x="1330" y="164" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">JSON-RPC merchant callbacks, inbound</text>
+<text x="1330" y="183" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">POST /api/v1/payments/payme</text>
+<text x="1330" y="202" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">Basic auth · byte-identical idempotent replies</text>
+<rect x="60" y="288" width="1640" height="604" rx="10" fill="#FFFFFF" stroke="#00356B" stroke-width="2"/>
+<path d="M60 298 a10 10 0 0 1 10 -10 h1620 a10 10 0 0 1 10 10 v34 h-1640 z" fill="#00356B"/>
+<text x="76" y="314" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#FFFFFF" text-anchor="start">Railway service  &quot;web&quot;   —   one Docker image (oven/bun:1), one origin, one port</text>
+<rect x="84" y="342" width="1592" height="56" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="100" y="372" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#00356B" text-anchor="start">Bun.serve  :3000   ·   api/src/index.ts</text>
+<text x="100" y="394" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#5A6B7C" text-anchor="start">the only file that binds a port  ·  + the WebSocket table that carries OCR progress to the admin UI</text>
+<rect x="84" y="420" width="300" height="68" rx="10" fill="#FDF2E6" stroke="#B4671B" stroke-width="1.25"/>
+<text x="100" y="450" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#B4671B" text-anchor="start">CORS gate</text>
+<text x="100" y="472" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#5A6B7C" text-anchor="start">acts only when Origin is present</text>
+<rect x="407" y="420" width="300" height="68" rx="10" fill="#FDF2E6" stroke="#B4671B" stroke-width="1.25"/>
+<text x="423" y="450" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#B4671B" text-anchor="start">requestId()</text>
+<text x="423" y="472" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#5A6B7C" text-anchor="start">correlation id on every request</text>
+<rect x="730" y="420" width="300" height="68" rx="10" fill="#FDF2E6" stroke="#B4671B" stroke-width="1.25"/>
+<text x="746" y="450" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#B4671B" text-anchor="start">rateLimit()</text>
+<text x="746" y="472" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#5A6B7C" text-anchor="start">60 req/min per IP · skips /health</text>
+<rect x="1053" y="420" width="300" height="68" rx="10" fill="#FDF2E6" stroke="#B4671B" stroke-width="1.25"/>
+<text x="1069" y="450" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#B4671B" text-anchor="start">faultWatch()</text>
+<text x="1069" y="472" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#5A6B7C" text-anchor="start">catches 500s a handler returned</text>
+<rect x="1376" y="420" width="300" height="68" rx="10" fill="#FDF2E6" stroke="#B4671B" stroke-width="1.25"/>
+<text x="1392" y="450" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#B4671B" text-anchor="start">trafficStats()</text>
+<text x="1392" y="472" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#5A6B7C" text-anchor="start">daily unique visits, salted hash</text>
+<text x="84" y="512" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">middleware, in the order api/src/app.ts mounts it — the order is load-bearing: a correlation id before the limiter, alerts and visit counting after it</text>
+<rect x="84" y="526" width="1592" height="176" rx="10" fill="#FFFFFF" stroke="#00356B" stroke-width="2"/>
+<path d="M84 536 a10 10 0 0 1 10 -10 h1572 a10 10 0 0 1 10 10 v34 h-1592 z" fill="#00356B"/>
+<text x="100" y="552" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#FFFFFF" text-anchor="start">Hono router   ·   /api/v1   ·   api/src/app.ts   —   30 modules, each routes.ts + service.ts + schemas.ts</text>
+<rect x="100" y="570" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="174" y="590" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">auth</text>
+<rect x="256.8888888888889" y="570" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="330.8888888888889" y="590" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">users</text>
+<rect x="413.77777777777777" y="570" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="487.77777777777777" y="590" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">tests</text>
+<rect x="570.6666666666666" y="570" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="644.6666666666666" y="590" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">passages</text>
+<rect x="727.5555555555555" y="570" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="801.5555555555555" y="590" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">questions</text>
+<rect x="884.4444444444445" y="570" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="958.4444444444445" y="590" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">attempts</text>
+<rect x="1041.3333333333333" y="570" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1115.3333333333333" y="590" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">drills</text>
+<rect x="1198.2222222222222" y="570" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1272.2222222222222" y="590" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">analytics</text>
+<rect x="1355.111111111111" y="570" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1429.111111111111" y="590" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">content</text>
+<rect x="1512" y="570" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1586" y="590" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">courses</text>
+<rect x="100" y="610" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="174" y="630" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">books</text>
+<rect x="256.8888888888889" y="610" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="330.8888888888889" y="630" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">vocabulary</text>
+<rect x="413.77777777777777" y="610" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="487.77777777777777" y="630" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">math-vocab</text>
+<rect x="570.6666666666666" y="610" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="644.6666666666666" y="630" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">counselor</text>
+<rect x="727.5555555555555" y="610" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="801.5555555555555" y="630" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">teacher</text>
+<rect x="884.4444444444445" y="610" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="958.4444444444445" y="630" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">organizations</text>
+<rect x="1041.3333333333333" y="610" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1115.3333333333333" y="630" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">payments</text>
+<rect x="1198.2222222222222" y="610" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1272.2222222222222" y="630" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">promo-codes</text>
+<rect x="1355.111111111111" y="610" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1429.111111111111" y="630" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">orders</text>
+<rect x="1512" y="610" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1586" y="630" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">trial</text>
+<rect x="100" y="650" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="174" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">telegram</text>
+<rect x="256.8888888888889" y="650" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="330.8888888888889" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">telemetry</text>
+<rect x="413.77777777777777" y="650" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="487.77777777777777" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">qr-codes</text>
+<rect x="570.6666666666666" y="650" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="644.6666666666666" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">reports</text>
+<rect x="727.5555555555555" y="650" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="801.5555555555555" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">uploads</text>
+<rect x="884.4444444444445" y="650" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="958.4444444444445" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">ai</text>
+<rect x="1041.3333333333333" y="650" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1115.3333333333333" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">import</text>
+<rect x="1198.2222222222222" y="650" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1272.2222222222222" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">official</text>
+<rect x="1355.111111111111" y="650" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1429.111111111111" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">retag</text>
+<rect x="1512" y="650" width="148" height="30" rx="10" fill="#FFFFFF" stroke="#C7D2DF" stroke-width="1.25"/>
+<text x="1586" y="670" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0B1B2B" text-anchor="middle">ocr →</text>
+<rect x="84" y="724" width="784" height="74" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="100" y="754" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#00356B" text-anchor="start">api/src/lib/</text>
+<text x="100" y="776" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#5A6B7C" text-anchor="start">jwt (HS256) · password (bcrypt $2b$, cost 12) · scoring · satTopics</text>
+<text x="100" y="795" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#5A6B7C" text-anchor="start">errors · validation (Zod) · email · alerts (crash → Telegram)</text>
+<rect x="892" y="724" width="784" height="74" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="908" y="754" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#00356B" text-anchor="start">api/src/static.ts</text>
+<text x="908" y="776" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#5A6B7C" text-anchor="start">/static/* · /static/ocr/* · /health · /r/:slug (QR redirect)</text>
+<text x="908" y="795" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#5A6B7C" text-anchor="start">then the SPA catch-all → web/dist/web/browser/index.html</text>
+<text x="84" y="824" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">the Angular production build ships inside this same image and is served from this same origin — which is why there is no CORS to configure in production</text>
+<rect x="60" y="950" width="520" height="178" rx="10" fill="#E6F3ED" stroke="#186B50" stroke-width="1.25"/>
+<text x="76" y="980" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#186B50" text-anchor="start">PostgreSQL</text>
+<text x="76" y="1002" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">73 tables — one database, shared with the old stack</text>
+<text x="76" y="1021" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">Drizzle ORM; db/schema.ts is introspected (drizzle-kit pull),</text>
+<text x="76" y="1040" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">a description of the live schema, not a definition of it</text>
+<text x="76" y="1059" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">db/migrations.ts — 119 idempotent statements, run every deploy,</text>
+<text x="76" y="1078" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">each in its own transaction with a 5 s lock timeout</text>
+<rect x="620" y="950" width="520" height="178" rx="10" fill="#F1ECFA" stroke="#5B3A96" stroke-width="1.25"/>
+<text x="636" y="980" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#5B3A96" text-anchor="start">Railway service  &quot;ocr&quot;  —  OCR sidecar</text>
+<text x="636" y="1002" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">FastAPI · Python 3.11 · uvicorn :8000 · PyMuPDF + Pillow</text>
+<text x="636" y="1021" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">sliding-window extraction, dedup/merge, answer generation,</text>
+<text x="636" y="1040" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">figure cropping — the one part not rewritten in TypeScript</text>
+<text x="636" y="1059" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">reached only through the API, over Railway's private network</text>
+<text x="636" y="1078" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">/api/v1/ocr/*  +  the one course PDF-import route</text>
+<rect x="1180" y="950" width="520" height="178" rx="10" fill="#FDF2E6" stroke="#B4671B" stroke-width="1.25"/>
+<text x="1196" y="980" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#B4671B" text-anchor="start">External services</text>
+<text x="1196" y="1002" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">api.telegram.org — three bots: order, student-facing SAT, crash alerts</text>
+<text x="1196" y="1021" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">AI provider (AI_BASE_URL) — chat assistant, study plans, tagger</text>
+<text x="1196" y="1040" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">api.resend.com — transactional email (password reset, receipts)</text>
+<text x="1196" y="1059" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">checkout.paycom.uz / test.paycom.uz — Payme</text>
+<text x="1196" y="1078" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">generativelanguage.googleapis.com — Gemini, called by the sidecar only</text>
+<text x="60" y="1162" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">Images are not stored in object storage: POST /api/v1/uploads returns a base64 data: URL that the admin UI writes straight into the question row. No S3, no disk, no upload table.</text>
+</svg>

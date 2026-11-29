@@ -1,0 +1,13 @@
+# Second Railway service. Set its root directory to ocr-service/ so this file and the Dockerfile
+# beside it are the ones Railway reads. It needs the same POSTGRES_* / JWT_SECRET_KEY as the API
+# (it reads the same database and decodes the same tokens) plus the OCR_* and Gemini keys; the
+# API needs OCR_SERVICE_URL pointing at this service's private address.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 60
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5

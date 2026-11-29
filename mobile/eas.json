@@ -1,0 +1,45 @@
+{
+  "cli": {
+    "version": ">= 21.7.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal"
+    },
+    "production": {
+      "autoIncrement": true,
+      "android": {
+        "credentialsSource": "local"
+      },
+      "ios": {
+        "credentialsSource": "remote"
+      },
+      "env": {
+        "EXPO_PUBLIC_DISTRIBUTION_CHANNEL": "store"
+      }
+    },
+    "direct-android": {
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_DISTRIBUTION_CHANNEL": "direct"
+      },
+      "android": {
+        "buildType": "apk",
+        "credentialsSource": "local"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6816371981",
+        "appleTeamId": "LYZBL6S2SA"
+      }
+    }
+  }
+}

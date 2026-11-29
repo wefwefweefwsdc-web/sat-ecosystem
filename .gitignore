@@ -1,0 +1,47 @@
+.vercel
+.env*.local
+node_modules/
+api/.env
+api/.env.*
+web/.angular/
+web/dist/
+web/node_modules/
+backend/.venv/
+
+# Source material kept next to the repo but never committed
+/1233.pdf
+/COURSE PHOTO/
+/LOGIN REGISTER/
+/mockphoto/
+
+# Scratch copies made while porting
+*.bak
+*.bak2
+
+# Android signing material. The upload keystore is the ONLY thing that lets a build reach the
+# existing Play listing — Google registered its certificate and refuses anything else — and it
+# cannot be regenerated. The .md beside it holds its passwords in clear.
+/Creditentials/
+*.jks
+*.keystore
+credentials.json
+
+# Database dumps. `backend/latest.dump copy` was committed and pushed to both remotes on
+# 0e4c408 — a 30MB pg_dump carrying row data for users, refresh_tokens and subscriptions.
+# The trailing " copy" is why a plain *.dump rule never caught it, hence the wildcards.
+*.dump
+*.dump *
+*.dump.*
+*.pgdump
+*.sql
+*.sql.gz
+# ...except the schema-only file the CI plan calls for, which is safe and meant to be tracked.
+!api/test/schema.sql
+
+# Local environment and generated audit/preview build state
+.env
+.env.*
+!.env.example
+!.env.*.example
+/.angular/
+/mobile/dist/

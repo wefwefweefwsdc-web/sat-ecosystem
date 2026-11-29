@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "SAT Islomxon",
+    "slug": "satislom",
+    "version": "1.2.0",
+    "scheme": "satprep",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.satislom.satprep",
+      "buildNumber": "6",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.satislom.satprep",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon-foreground.png",
+        "backgroundColor": "#1650B7"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "versionCode": 104
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "updates": {
+      "checkAutomatically": "NEVER"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a07159ec-1bd8-448b-84a1-8218f92e45a7"
+      }
+    },
+    "owner": "onedaymuslima"
+  }
+}

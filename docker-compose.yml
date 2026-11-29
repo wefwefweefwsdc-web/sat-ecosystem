@@ -1,0 +1,40 @@
+# The development database (and, when you ask for it, Redis).
+#
+# `name: backend` is not cosmetic. The Postgres container this project has been developing
+# against since the beginning was started by backend/docker-compose.yml, which made Compose name
+# the project after its directory: the container is `backend-db-1` and the data lives in the
+# volume `backend_postgres_data`. Pinning the name here means this file adopts that same
+# container and that same volume instead of quietly creating an empty second database beside it.
+name: backend
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=sat_platform
+    ports:
+      # 5433 on the host: 5432 is often already taken, and api/.env expects 5433.
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Only the OCR sidecar reads REDIS_URL, and only to configure a Celery broker whose worker has
+  # never been deployed. Start it with `docker compose --profile ocr up -d` when you need it.
+  redis:
+    image: redis:7-alpine
+    profiles: ["ocr"]
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1000" viewBox="0 0 1760 1000">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="#00356B"/></marker></defs>
+<rect width="1760" height="1000" fill="#F4F6FA"/>
+<line x1="460" y1="180" x2="520" y2="180" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<line x1="1080" y1="210" x2="1140" y2="210" stroke="#00356B" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="60" y="42" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="650" fill="#00356B" text-anchor="start">Build and deployment</text>
+<text x="60" y="78" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#5A6B7C" text-anchor="start">a push to the deployment branch is a production deploy — Railway builds the root Dockerfile and swaps the container</text>
+<rect x="60" y="120" width="400" height="120" rx="10" fill="#E8EEF7" stroke="#00356B" stroke-width="1.25"/>
+<text x="76" y="150" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#00356B" text-anchor="start">GitHub</text>
+<text x="76" y="172" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">one repository, bun workspaces:</text>
+<text x="76" y="191" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">api/ · web/ · packages/contracts/ · ocr-service/ · mobile/</text>
+<text x="76" y="210" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#0B1B2B" text-anchor="start">push to the deployment branch → Railway builds</text>
+<rect x="520" y="120" width="560" height="216" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="536" y="150" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">Docker stage 1 — node:22-slim (+ the bun binary)</text>
+<text x="536" y="172" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">bun install --frozen-lockfile      (the whole workspace)</text>
+<text x="536" y="190" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">cd web &amp;&amp; node node_modules/.bin/ng build</text>
+<text x="536" y="226" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">node runs the Angular CLI, bun resolves the packages —</text>
+<text x="536" y="244" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">the Angular CLI does not like bun's isolated node_modules</text>
+<text x="536" y="262" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">layout, so each tool does the half it is good at.</text>
+<rect x="1140" y="120" width="560" height="216" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="1156" y="150" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">Docker stage 2 — oven/bun:1</text>
+<text x="1156" y="172" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">copies node_modules, packages/, api/, web/dist/web/browser</text>
+<text x="1156" y="208" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">Both node_modules trees are copied: bun's isolated linker</text>
+<text x="1156" y="226" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">puts the real packages in the root store and symlinks them</text>
+<text x="1156" y="244" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">into api/node_modules, so copying only one leaves dangling</text>
+<text x="1156" y="262" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">links.</text>
+<text x="1156" y="298" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">CMD  bun run api/src/db/migrate.ts  &amp;&amp;  bun run api/src/index.ts</text>
+<rect x="60" y="360" width="800" height="250" rx="10" fill="#FFFFFF" stroke="#00356B" stroke-width="2"/>
+<path d="M60 370 a10 10 0 0 1 10 -10 h780 a10 10 0 0 1 10 10 v34 h-800 z" fill="#00356B"/>
+<text x="76" y="386" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#FFFFFF" text-anchor="start">Railway service  &quot;web&quot;   —   public domain, satecosystem.uz</text>
+<rect x="84" y="414" width="752" height="76" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="100" y="444" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">migrate.ts runs first, then the server binds</text>
+<text x="100" y="466" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">119 idempotent statements, each in its own transaction with a 5 s lock timeout;</text>
+<text x="100" y="484" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">a statement that cannot take its lock is skipped and retried on the next deploy</text>
+<rect x="84" y="502" width="752" height="86" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="100" y="532" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">healthcheck  GET /health</text>
+<text x="100" y="554" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">the Angular bundle and the API are the same process on the same port —</text>
+<text x="100" y="572" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">one container to deploy, one to roll back, and no CORS between them</text>
+<rect x="900" y="360" width="800" height="250" rx="10" fill="#FFFFFF" stroke="#00356B" stroke-width="2"/>
+<path d="M900 370 a10 10 0 0 1 10 -10 h780 a10 10 0 0 1 10 10 v34 h-800 z" fill="#00356B"/>
+<text x="916" y="386" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#FFFFFF" text-anchor="start">Railway service  &quot;ocr&quot;   —   private domain only</text>
+<rect x="924" y="414" width="752" height="76" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="940" y="444" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">ocr-service/Dockerfile · python:3.11-slim</text>
+<text x="940" y="466" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1</text>
+<text x="940" y="484" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">root directory ocr-service/ · reached only by the web service</text>
+<rect x="924" y="502" width="752" height="86" rx="10" fill="#EEF3F9" stroke="#9FB6D1" stroke-width="1.25"/>
+<text x="940" y="532" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="650" fill="#00356B" text-anchor="start">the web service points OCR_SERVICE_URL at it</text>
+<text x="940" y="554" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">give it a private domain, never a public one: it has no auth of its own and</text>
+<text x="940" y="572" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">trusts the caller IP the API forwards to it</text>
+<rect x="60" y="670" width="800" height="170" rx="10" fill="#E6F3ED" stroke="#186B50" stroke-width="1.25"/>
+<text x="76" y="700" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#186B50" text-anchor="start">PostgreSQL — the same database the old stack used</text>
+<text x="76" y="722" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#0B1B2B" text-anchor="start">No schema redesign and no data migration was part of the rewrite: the new API was</text>
+<text x="76" y="740.5" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#0B1B2B" text-anchor="start">pointed at the existing tables and had to agree with the old one row for row.</text>
+<text x="76" y="777.5" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#0B1B2B" text-anchor="start">Rolling back is therefore a branch change in Railway, not a database restore.</text>
+<rect x="900" y="670" width="800" height="170" rx="10" fill="#FDF2E6" stroke="#B4671B" stroke-width="1.25"/>
+<text x="916" y="700" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="650" fill="#B4671B" text-anchor="start">Environment</text>
+<text x="916" y="722" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#0B1B2B" text-anchor="start">POSTGRES_* · JWT_SECRET_KEY · CORS_ORIGINS · FRONTEND_URL · SMTP_* / RESEND_API_KEY</text>
+<text x="916" y="740.5" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#0B1B2B" text-anchor="start">PAYME_MERCHANT_ID / PAYME_KEY / PAYME_TEST_MODE · AI_* · OCR_* · OCR_SERVICE_URL</text>
+<text x="916" y="759" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#0B1B2B" text-anchor="start">TELEGRAM_BOT_TOKEN + TELEGRAM_ORDER_CHAT_ID · TELEGRAM_SAT_BOT_TOKEN · TELEGRAM_ALERT_CHAT_ID</text>
+<text x="916" y="796" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#0B1B2B" text-anchor="start">api/src/config.ts is Zod-validated and is the only place a default lives.</text>
+<text x="60" y="916" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5A6B7C" text-anchor="start">Verification before a deploy: bun test in api/ (29 suites against a local Postgres), bun x tsc --noEmit, and npx ng build in web/ — web/ has no unit tests, the compiler is the gate.</text>
+</svg>

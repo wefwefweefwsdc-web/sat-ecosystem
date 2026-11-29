@@ -1,0 +1,16 @@
+# The web service: Angular + the Hono API in one container (see Dockerfile).
+#
+# The OCR sidecar is a *second* service in the same project, built from ocr-service/ with its own
+# railway.toml. Point this service's OCR_SERVICE_URL at that one's private domain.
+#
+# healthcheckTimeout stays at 300s: the first boot after a deploy runs the migration list before
+# anything answers /health, and on a busy database that is not instant.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5

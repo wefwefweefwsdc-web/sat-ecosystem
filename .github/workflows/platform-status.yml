@@ -1,0 +1,29 @@
+name: Website, app and editorial status
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: platform-status
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check availability and report to orders group
+        run: node scripts/status-report.mjs
+        env:
+          STATUS_WEBSITE_URL: ${{ vars.STATUS_WEBSITE_URL }}
+          STATUS_GIT_AUTHOR: ${{ vars.STATUS_GIT_AUTHOR }}
+          STATUS_REPORT_TOKEN: ${{ secrets.STATUS_REPORT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ORDER_CHAT_ID: ${{ secrets.TELEGRAM_ORDER_CHAT_ID }}

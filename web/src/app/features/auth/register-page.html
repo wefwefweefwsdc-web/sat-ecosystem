@@ -1,0 +1,197 @@
+<div class="auth-page">
+  <div class="auth-side">
+    <header class="auth-top">
+      <a routerLink="/" class="auth-logo" aria-label="SAT Ecosystem home"
+        ><img src="/apple-touch-icon.png" alt="" width="32" height="32" />SAT Ecosystem</a
+      >
+      <a routerLink="/" class="auth-back">Back to website</a>
+    </header>
+    <main class="auth-main">
+      <section class="auth-form" aria-labelledby="register-title">
+        <p class="auth-step">Step {{ step() + 1 }} of 2</p>
+        <h1 id="register-title">{{ step() === 0 ? 'Create your account' : 'Your details' }}</h1>
+        @if (step() === 0) {
+          <p class="auth-intro">
+            Already have an account?
+            <a routerLink="/login" [queryParams]="nextParams">Sign in</a>
+          </p>
+        } @else {
+          <p class="auth-intro">Your name and two phone numbers, then you can start.</p>
+        }
+        @if (paidOrder(); as order) {
+          <div class="auth-offer auth-paid">
+            <div>
+              <strong>Payment received. {{ paidPlan() }}, {{ order.days }} days.</strong>
+              <p>Create your account to use the plan you already paid for.</p>
+            </div>
+          </div>
+        } @else if (buying) {
+          <div class="auth-offer">
+            <div>
+              <strong>Continue with {{ buying }}</strong>
+              <p>The checkout you picked opens after sign-up.</p>
+            </div>
+          </div>
+        } @else if (step() === 0 && entryTrial.hours(); as hours) {
+          <div class="auth-offer">
+            <b>{{ hours }}<span>h</span></b>
+            <div>
+              <strong>Your first day of Standard is on us.</strong>
+              <p>
+                One trial per eligible student. Starts when you enter the platform. No card needed.
+              </p>
+            </div>
+          </div>
+        }
+        @if (formError()) {
+          <p class="auth-error auth-error-box" role="alert">{{ formError() }}</p>
+        }
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          @if (step() === 0) {
+            <div class="auth-field">
+              <label for="email">Email address</label
+              ><input
+                id="email"
+                class="auth-input"
+                type="email"
+                formControlName="email"
+                autocomplete="username"
+                inputmode="email"
+                placeholder="you@example.com"
+                (blur)="touch('email')"
+                [attr.aria-invalid]="!!error('email')"
+                [attr.aria-describedby]="error('email') ? 'email-error' : null"
+              />
+              @if (error('email'); as message) {
+                <p id="email-error" class="auth-error" role="alert">{{ message }}</p>
+              }
+            </div>
+            <div class="auth-field">
+              <label for="password">Password</label>
+              <div class="auth-password">
+                <input
+                  id="password"
+                  class="auth-input"
+                  [type]="showPassword() ? 'text' : 'password'"
+                  formControlName="password"
+                  autocomplete="new-password"
+                  (input)="touch('password')"
+                  [attr.aria-invalid]="!!error('password')"
+                  [attr.aria-describedby]="error('password') ? 'password-error' : null"
+                /><button
+                  class="auth-toggle"
+                  type="button"
+                  (click)="showPassword.set(!showPassword())"
+                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                  [attr.aria-pressed]="showPassword()"
+                >
+                  {{ showPassword() ? 'Hide' : 'Show' }}
+                </button>
+              </div>
+              <app-password-checklist [password]="password()" />
+              @if (error('password'); as message) {
+                <p id="password-error" class="auth-error" role="alert">{{ message }}</p>
+              }
+            </div>
+            <div class="auth-field">
+              <label for="confirmPassword">Confirm password</label
+              ><input
+                id="confirmPassword"
+                class="auth-input"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="confirmPassword"
+                autocomplete="new-password"
+                (blur)="touch('confirmPassword')"
+                [attr.aria-invalid]="!!error('confirmPassword')"
+                [attr.aria-describedby]="error('confirmPassword') ? 'confirm-error' : null"
+              />
+              @if (error('confirmPassword'); as message) {
+                <p id="confirm-error" class="auth-error" role="alert">{{ message }}</p>
+              }
+            </div>
+            <button class="auth-primary" type="submit">Continue</button>
+          } @else {
+            <button class="auth-step-back" type="button" (click)="step.set(0)" [disabled]="pending()">
+              &#8592; Back
+            </button>
+            <div class="auth-field">
+              <label for="full_name">Full name</label
+              ><input
+                id="full_name"
+                class="auth-input"
+                formControlName="full_name"
+                autocomplete="name"
+                placeholder="First and last name"
+                (blur)="touch('full_name')"
+                [attr.aria-invalid]="!!error('full_name')"
+                [attr.aria-describedby]="error('full_name') ? 'name-error' : null"
+              />
+              @if (error('full_name'); as message) {
+                <p id="name-error" class="auth-error" role="alert">{{ message }}</p>
+              }
+            </div>
+            <div class="auth-field">
+              <label for="phone">Your phone number</label
+              ><input
+                id="phone"
+                class="auth-input"
+                type="tel"
+                formControlName="phone"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder="+998 90 123 45 67"
+                (blur)="touch('phone')"
+                [attr.aria-invalid]="!!error('phone')"
+                [attr.aria-describedby]="error('phone') ? 'phone-error' : null"
+              />
+              @if (error('phone'); as message) {
+                <p id="phone-error" class="auth-error" role="alert">{{ message }}</p>
+              }
+            </div>
+            <div class="auth-field">
+              <label for="parent_phone">Parent or guardian's phone</label
+              ><input
+                id="parent_phone"
+                class="auth-input"
+                type="tel"
+                formControlName="parent_phone"
+                inputmode="tel"
+                placeholder="+998 90 123 45 67"
+                (blur)="touch('parent_phone')"
+                [attr.aria-invalid]="!!error('parent_phone')"
+                aria-describedby="parent-help parent-error"
+              />
+              <p id="parent-help" class="auth-help">Used to share your mock test results.</p>
+              @if (error('parent_phone'); as message) {
+                <p id="parent-error" class="auth-error" role="alert">{{ message }}</p>
+              }
+            </div>
+            <button class="auth-primary" type="submit" [disabled]="pending()">
+              @if (pending()) {
+                <svg [appIcon]="LoaderCircle" class="animate-spin" aria-hidden="true"></svg>
+              }
+              {{ pending() ? 'Creating your account...' : 'Create account & start' }}
+            </button>
+          }
+        </form>
+        <p class="auth-note">
+          Your information is handled under our <a routerLink="/privacy">Privacy Policy</a>.
+        </p>
+      </section>
+    </main>
+    <footer class="auth-foot">
+      <span>&copy; SAT Ecosystem</span>
+    </footer>
+  </div>
+  <figure class="auth-photo">
+    <img
+      src="/hero-classroom.jpg"
+      alt="Pupils at iMacs in the SAT Ecosystem classroom while a proctor watches from the back"
+      loading="lazy"
+    />
+    <figcaption>
+      Weekly mock test in our classroom.
+      <span>Pupils take it on the same platform you are joining.</span>
+    </figcaption>
+  </figure>
+</div>

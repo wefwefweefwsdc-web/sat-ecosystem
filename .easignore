@@ -1,0 +1,66 @@
+# EAS Build archive filter.
+#
+# `eas build` runs from mobile/, but the project lives inside this monorepo, so the git-based
+# archiver walks the whole repository: 289 MB, which is why the upload died partway through
+# with ECONNRESET. mobile/ is standalone — its own package-lock.json, imports nothing outside
+# itself, managed workflow — so none of the other deployables are needed to build it.
+#
+# THIS FILE IS NOT THE FIX, only half of it. It cut the archive to 88 MB and the upload still
+# died, because eas-cli ships `.git` (91 MB) whatever the ignore file says. The fix is to build
+# from mobile/ with EAS_NO_VCS=1 set (--platform android works the same way):
+#
+#   bash:        EAS_NO_VCS=1 EAS_PROJECT_ROOT="$PWD" npx eas-cli build --platform ios --profile production
+#   PowerShell:  $env:EAS_NO_VCS='1'; $env:EAS_PROJECT_ROOT=(Get-Location).Path; eas build -p ios --profile production
+#
+# That bypasses the git archiver entirely and tars only mobile/, honouring mobile/.gitignore —
+# 780 KB, uploaded in one go. This file then does nothing. It is kept for the build someone
+# runs without the variable, where 88 MB beats 289 MB.
+#
+# IMPORTANT: when this file exists it REPLACES .gitignore for the build archive, so everything
+# .gitignore used to keep out has to be repeated here.
+
+# Version control and dependencies
+.git
+node_modules/
+
+# The other deployables. None of this is used to build the Expo app.
+/api/
+/web/
+/backend/
+/frontend/
+/ocr-service/
+/packages/
+/scripts/
+/docs/
+/.playwright-mcp/
+
+# Large working files that belong to no build
+/1233.pdf
+/COURSE PHOTO/
+/LOGIN REGISTER/
+/mockphoto/
+
+# Derived output
+dist/
+build/
+.expo/
+.venv/
+__pycache__/
+*.pyc
+*.log
+
+# Secrets. mobile/.gitignore keeps these out, but this file replaces it for the archive.
+credentials.json
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+.env*.local
+/.env
+/Creditentials/
+/.claude/
+/.agent/
+/.superpowers/

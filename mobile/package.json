@@ -1,0 +1,52 @@
+{
+  "name": "mobile",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo/ngrok": "^4.1.3",
+    "@tanstack/react-query": "^5.101.0",
+    "axios": "^1.18.0",
+    "expo": "~54.0.0",
+    "expo-linear-gradient": "~15.0.8",
+    "expo-linking": "~8.0.12",
+    "expo-router": "~6.0.24",
+    "expo-secure-store": "~15.0.8",
+    "expo-status-bar": "~3.0.9",
+    "expo-video": "~3.0.16",
+    "expo-web-browser": "~15.0.11",
+    "lucide-react-native": "^0.475.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-purchases": "10.11.0",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "react-native-svg": "15.12.1",
+    "react-native-webview": "13.15.0",
+    "zustand": "^5.0.14",
+    "react-native-view-shot": "4.0.3",
+    "react-dom": "19.1.0",
+    "react-native-web": "~0.21.0",
+    "expo-constants": "18.0.13"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.10",
+    "typescript": "~5.9.2",
+    "playwright-core": "^1.56.1"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "export:android": "expo export --platform android",
+    "export:ios": "expo export --platform ios",
+    "screenshots": "node scripts/screenshots.mjs",
+    "test:payments": "bun test ./checks/payments.check.ts",
+    "preview:export": "node scripts/export-local.mjs web"
+  },
+  "private": true,
+  "overrides": {
+    "postcss": "^8.5.33"
+  }
+}

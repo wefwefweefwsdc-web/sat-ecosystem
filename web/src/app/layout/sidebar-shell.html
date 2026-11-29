@@ -1,0 +1,89 @@
+<div class="min-h-screen bg-background flex">
+  <!-- Sidebar. Collapse never rebuilds DOM: every animated property (rail width, label
+    max-width/height/opacity, icon margins, chip height, accordion rows) interpolates
+    between explicit endpoints on one duration/easing curve, so the toggle cannot jump. -->
+  <aside [class]="asideClass()">
+    <div [class]="logoRowClass()">
+      <div [class]="logoClass()"><svg [appIcon]="logoIcon()" class="h-5 w-5"></svg></div>
+      <div [class]="labelClass()">
+        <h1 [class]="titleClass()">{{ title() }}</h1>
+        @if (subtitle()) {
+          <p [class]="subtitleClass()">{{ subtitle() }}</p>
+        }
+      </div>
+    </div>
+
+    <nav class="flex-1 p-2 space-y-1 overflow-y-auto overflow-x-hidden">
+      @for (entry of navigation(); track entry.name) {
+        @if (isGroup(entry)) {
+          <div>
+            <button type="button" [class]="groupButtonClass(entry)" (click)="onGroupClick(entry.name)" [attr.aria-expanded]="!collapsed() && groupOpen(entry.name)" [attr.title]="collapsed() ? null : entry.name" [appTooltip]="entry.name" tooltipSide="right" [tooltipDisabled]="!collapsed()">
+              <svg [appIcon]="entry.icon" [class]="iconClass()"></svg>
+              <span [class]="labelClass()">
+                {{ entry.name }}
+                @if (!groupOpen(entry.name) && activeChild(entry); as current) {
+                  <span class="block text-[11px] font-normal leading-tight opacity-80 truncate">{{ current.name }}</span>
+                }
+              </span>
+              <svg [appIcon]="groupOpen(entry.name) ? ChevronDown : ChevronRight" [class]="chevronClass()"></svg>
+            </button>
+            <div [class]="groupBodyClass(!collapsed() && groupOpen(entry.name))">
+              <div class="overflow-hidden min-h-0">
+                <div class="ml-4 mt-1 space-y-1 border-l pl-3 pb-1">
+                  @for (child of entry.children; track child.href) {
+                    <a [routerLink]="child.href" [class]="childLinkClass(child)">
+                      <svg [appIcon]="child.icon" class="h-4 w-4 shrink-0 mr-2.5"></svg>
+                      {{ child.name }}
+                    </a>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <a [routerLink]="entry.href" [class]="linkClass(entry)" [appTooltip]="entry.name" tooltipSide="right" [tooltipDisabled]="!collapsed()">
+            <svg [appIcon]="entry.icon" [class]="iconClass()"></svg>
+            <span [class]="labelClass()">{{ entry.name }}</span>
+          </a>
+        }
+      }
+    </nav>
+
+    <div class="p-2 border-t space-y-1 shrink-0 overflow-hidden">
+      <div [class]="userChipClass()">
+        <div class="flex items-center gap-2.5 px-2 py-2 mb-1 rounded-lg hover:bg-muted transition-colors">
+          <app-avatar [src]="avatarUrl()" alt="" class="h-8 w-8 shrink-0" [fallbackClass]="avatarFallbackClass() + ' text-xs font-bold'">{{ sidebarInitials() }}</app-avatar>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold truncate">{{ displayName() }}</p>
+            <p class="text-[10px] text-muted-foreground truncate">{{ user()?.email }}</p>
+          </div>
+        </div>
+      </div>
+      <button appButton variant="ghost" size="sm" [class]="collapseBtnClass" (click)="collapsed.set(!collapsed())">
+        <svg [appIcon]="collapsed() ? PanelLeft : PanelLeftClose"></svg>
+        <span [class]="labelClass()">{{ collapseLabel() }}</span>
+      </button>
+      <button appButton variant="ghost" size="sm" [class]="logoutClass" (click)="logout()" [appTooltip]="logoutLabel()" tooltipSide="right" [tooltipDisabled]="!collapsed()">
+        <svg [appIcon]="LogOut"></svg>
+        <span [class]="labelClass()">{{ logoutLabel() }}</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div [class]="mainWrapperClass()">
+    <header [class]="headerClass()">
+      <h2 class="text-sm font-semibold text-foreground">{{ pageTitle() }}</h2>
+      <div class="flex items-center gap-3">
+        <ng-content select="[shellHeaderExtra]" />
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-muted-foreground hidden sm:block">{{ displayName() }}</span>
+          <app-avatar [src]="avatarUrl()" alt="" class="h-7 w-7" [fallbackClass]="avatarFallbackClass() + ' text-xs font-bold'">{{ headerInitials() }}</app-avatar>
+        </div>
+      </div>
+    </header>
+    <main [class]="mainClasses()">
+      <router-outlet />
+    </main>
+  </div>
+</div>
